@@ -1364,6 +1364,10 @@ body.is-locked .marquee__track {
   --tone: #6a3ca6;
 }
 
+.project-row__swatch--teal {
+  --tone: #047c9e;
+}
+
 .project-row::before {
   content: "";
   position: absolute;
@@ -2083,6 +2087,12 @@ body.is-locked .marquee__track {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* The SecureComply cover is a composed title slide whose wordmark runs to both
+   edges, so the frame follows the artwork (16:9) instead of cropping it. */
+.case--securecomply .case-cover {
+  aspect-ratio: 16 / 9;
 }
 
 .case-body {

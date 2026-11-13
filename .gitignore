@@ -13,3 +13,6 @@ Logo 2L.png
 dist-ssr
 
 .preview/
+
+# PDF build scratch (scripts/portfolio-pdf.mjs)
+.pdf-build

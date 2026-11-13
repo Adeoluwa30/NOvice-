@@ -72,9 +72,10 @@ export default function Home() {
           <Reveal className="work__note" delay={120}>
             <span>2022 to 2026</span>
             <p>
-              Five case studies across food, fashion and law, each designed end to end, from the
-              first question to the shipped interface. A sixth, a compliance platform, is on the
-              way. The <Link to="/work/graphics">graphic design</Link> and <Link to="/work/motion">motion</Link>{" work sits beside them in Projects."}
+              Six case studies across food, fashion, law and compliance, each designed end to end,
+              from the first question to the shipped interface. The{" "}
+              <Link to="/work/graphics">graphic design</Link> and{" "}
+              <Link to="/work/motion">motion</Link> work sits beside them in Projects.
             </p>
           </Reveal>
         </div>

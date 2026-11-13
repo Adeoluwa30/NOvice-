@@ -491,6 +491,124 @@ const catalogue = [
         a: "Tasks carry deadlines, priorities and next actions tied to a case stage, and roll into a calendar that follows court schedules. The home view answers one question: what needs me today?",
       },
     ],
+    next: "securecomply",
+  },
+  {
+    slug: "securecomply",
+    index: "06",
+    title: "SecureComply",
+    display: "Secure",
+    displayAccent: "Comply",
+    kind: "Compliance · Web Platform",
+    tone: "teal",
+    discipline: "Product Design",
+    year: "2026",
+    client: "Vernovi Cyber",
+    industry: "Cybersecurity & Compliance",
+    role: "Product Design, Research & Design System",
+    platform: "Web, desktop & mobile",
+    scope: "Assessment, onboarding, workspace & audit",
+    tagline:
+      "A compliance workspace that tells a team of one what to do next, from the free assessment to the day the auditor arrives.",
+    summary:
+      "Nigerian fintechs answer to several regulators at once, and most do it with one person and a spreadsheet: six frameworks across twelve spreadsheets, 93 controls in ISO 27001 alone, each one needing evidence. SecureComply is Vernovi's compliance platform, and I redesigned it end to end over five weeks, from the free assessment that brings people in to the programme they work in every day.",
+    challenge:
+      "The product added work instead of removing it. Six frameworks, twelve spreadsheets, and a next step that was never on screen.",
+    cover: "/assets/securecomply/hero.webp",
+    thumb: "/assets/thumbs/securecomply.webp",
+    chapters: [
+      {
+        eyebrow: "Onboarding",
+        title: "Show what people have done, not what they owe",
+        body:
+          "The first version was rejected in a design review for being text-heavy and intimidating. I rebuilt it around one idea: show people what they have already done, not what they still owe. The company lookup had already found the headquarters, the industry and the team size, so those arrive filled in to confirm rather than type. Each step is named, six fit in one sitting, and Frameworks is the only one that has to happen now. Skipping is allowed: a skipped step becomes a Finish setting up card on Home, with the time it takes, never a zero.",
+        image: img("securecomply", "onboarding"),
+        alt: "SecureComply onboarding asking about the organisation, with answers already filled in",
+        note: "Facts from the company lookup arrive filled in, ready to confirm rather than type.",
+      },
+      {
+        eyebrow: "Home",
+        title: "What should I do today?",
+        body:
+          "A compliance lead does not open the product to browse. She opens it to find out what needs her. Home answers that on one screen: one number for how protected the company is, the three actions that would protect it most, and what changed this week. Every action carries its owner and what it is worth, so the queue reads as a plan instead of a list of alarms.",
+        image: img("securecomply", "home"),
+        alt: "SecureComply home screen with a protection score, ranked next actions and the week's changes",
+        note: "One number, three ranked actions, and the week's changes.",
+      },
+      {
+        eyebrow: "Controls",
+        title: "The worst screen in the product",
+        body:
+          "Controls is where a compliance team spends its day, and on staging it was one long table: every framework, every control, every status, in the same undifferentiated list. It now opens on the framework being worked on, with the score, what is passing, failing or not assessed, and only the controls that belong to that person. The question itself asks one thing at a time, split into Questions, Evidence and Activity, so answering no longer means scrolling a wall of fields.",
+        images: [
+          {
+            src: img("securecomply", "controls-before"),
+            alt: "The old SecureComply controls table",
+          },
+          {
+            src: img("securecomply", "controls-after"),
+            alt: "The rebuilt controls screen with a framework rail and status counts",
+          },
+        ],
+        note: "Before: one table for everything. After: the framework, the score and the person's own controls.",
+      },
+      {
+        eyebrow: "Gaps",
+        title: "From a list of failures to a plan",
+        body:
+          "A gap list tells you what is wrong. It does not tell you what to do. Each gap now shows the points it would add to the score, the specific action that closes it and who owns it, ordered by how much it moves the number. Uploading one log can be worth more than answering ten questions, and the screen says so before anyone starts.",
+        images: [
+          {
+            src: img("securecomply", "gaps-before"),
+            alt: "The old gaps screen, grouped by cause",
+          },
+          {
+            src: img("securecomply", "gaps-after"),
+            alt: "The rebuilt gaps screen, ranked by the points each fix adds",
+          },
+        ],
+        note: "The grouped list, and the ranked plan that replaced it.",
+      },
+      {
+        eyebrow: "Mobile",
+        title: "Checking and approving on the move",
+        body:
+          "Compliance does not only happen at a desk. Every sign-up, assessment and onboarding screen has a mobile twin, plus Home and notifications, so an approver can clear a queue from a phone. Form text is 16px so Safari does not zoom, tap targets are at least 40px, and primary buttons run full width. Status never relies on colour: every state carries text and an icon, and the main button moved from 2.63:1 to 4.79:1 contrast to pass WCAG 2.2 AA.",
+        image: img("securecomply", "mobile"),
+        alt: "Three SecureComply mobile screens: onboarding, home and notifications",
+        note: "Onboarding, Home and approvals, built as mobile twins rather than a separate app.",
+      },
+    ],
+    quote:
+      "At 1,500 screens, consistency came from written rules, not from checking each frame.",
+    outcomes: [
+      {
+        label: "Scale",
+        text: "1,570+ screens across desktop and mobile, 61k prototype interactions, and four roles and plans designed on every screen.",
+      },
+      {
+        label: "Continuity",
+        text: "100% of staging's features kept, so the redesign simplified the product without becoming a different one.",
+      },
+      {
+        label: "Access",
+        text: "WCAG 2.2 AA designed in from the start: status carried by text and icon, labelled fields and a main button that passes contrast.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What did the research change?",
+        a: "Five passes before any screens: a product walk as a customer, a staging audit of every screen, the regulators (CBN, NDPA, ISO 27001 and PCI DSS), how Vanta, Drata and Secureframe onboard and report, and weekly reviews with the founder and engineering lead. The findings were consistent: the lookup already knew the company and onboarding asked again, scores were everywhere and the next step was nowhere, teams wrote the same evidence once per framework, and long forms made setup feel like failing.",
+      },
+      {
+        q: "How did you keep 1,500 screens consistent?",
+        a: "With written rules rather than taste. Five principles decided every screen: answers before questions, one next step, write once and count everywhere, never a zero, and the same screen for every role. Figma variables and conditions carried those rules across themes and plans, and each weekly review was checked against them.",
+      },
+      {
+        q: "What was the hardest decision?",
+        a: "Keeping everything the staging build could do. Cutting features would have been easier to call simplification, but teams were already using them. The redesign had to remove the work around the features, not the features themselves.",
+      },
+    ],
     next: "chef4me-user",
   },
 ];
@@ -498,21 +616,6 @@ const catalogue = [
 // Work that exists but is not a case study yet. Rendered as a card that never
 // links anywhere: the hover states the status instead of promising a page.
 export const upcoming = [
-  {
-    slug: "securecomply",
-    track: "product",
-    mark: "securecomply",
-    index: "06",
-    title: "SecureComply",
-    display: "Secure",
-    displayAccent: "Comply",
-    kind: "Compliance · Web Platform",
-    year: "2026",
-    client: "Vernovi Cyber",
-    status: "In preparation",
-    blurb:
-      "A GRC workspace for compliance teams: 800+ screens across owner, admin and member roles, designed and delivered in under a month.",
-  },
   {
     slug: "motion-01",
     track: "motion",

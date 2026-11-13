@@ -51,7 +51,7 @@ export default function Project() {
   const backTo = track === "motion" ? "/work/motion" : "/work";
 
   return (
-    <article className="case">
+    <article className={`case case--${project.slug}`}>
       <ScrollProgress />
 
       <header className="case-hero">

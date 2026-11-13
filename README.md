@@ -162,13 +162,12 @@ While the Motion tab has a single card, a short note fills the second column
 (`src/pages/work/MotionWork.jsx`). The coming-soon card's animation is `SignatureMark`
 (`src/components/SignatureMark.jsx`, styles under `.sig` in `main.css`).
 
-### The SecureComply card
+### The SecureComply case study
 
-The sixth project is deliberately **not** a link: `src/data/projects.js` → `upcoming` renders a card
-that states its status on hover instead of pointing at a route that does not exist. Its mark in
-`src/components/SecureComplyMark.jsx` is a placeholder shield drawn in `currentColor`; swap in the
-real logo when it is available. To promote the project to a case study, move the entry into the
-`catalogue` array with chapters and imagery, and delete the `upcoming` entry.
+SecureComply is the sixth case study in `src/data/projects.js`. Its imagery lives in
+`public/assets/securecomply/` (cut from the Figma deck at 1600px and saved as WebP) with the 3:2
+card thumb in `public/assets/thumbs/`. The mark in `src/components/SecureComplyMark.jsx` is still the
+placeholder shield drawn in `currentColor`; swap in the real logo when it is available.
 
 ## Sharing and contact
 

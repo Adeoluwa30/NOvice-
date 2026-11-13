@@ -15,7 +15,7 @@ export const pageMeta = {
   work: {
     title: "UI/UX Design Projects",
     description:
-      "UI/UX case studies by Adeoluwa Adeoye: Chef4me User, Chef4me Chef, Chef4me Web App, Brandit and Bubble, with SecureComply on the way.",
+      "UI/UX case studies by Adeoluwa Adeoye: Chef4me User, Chef4me Chef, Chef4me Web App, Brandit, Bubble and SecureComply.",
   },
   graphics: {
     title: "Graphic Design Projects",

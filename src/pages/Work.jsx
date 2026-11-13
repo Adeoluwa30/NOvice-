@@ -32,7 +32,7 @@ const tabs = {
       </>
     ),
     lede:
-      "Five case studies, five different problems. Each one designed from the inside out: the research, the flows, the interface and the small details that make it feel finished. The sixth is still in preparation.",
+      "Six case studies, six different problems. Each one designed from the inside out: the research, the flows, the interface and the small details that make it feel finished.",
     Content: ProductDesign,
   },
   graphics: {
