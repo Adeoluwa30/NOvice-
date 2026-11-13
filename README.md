@@ -30,7 +30,7 @@ npm run preview  # preview the production build
 | Route | Page |
 | --- | --- |
 | `/` | Home, marquee hero, selected work, manifesto, capabilities, experience |
-| `/work` | Projects, UI/UX tab: the case studies plus the SecureComply card that is not a link yet |
+| `/work` | Projects, UI/UX tab: the six case studies |
 | `/work/graphics` | Projects, Graphics tab: 22 pieces in a diagonal stack with a campaign filter, plus the commissions brief |
 | `/work/motion` | Projects, Motion tab: motion case studies, plus an animated coming-soon card |
 | `/work/chef4me-user` | Chef4me User, mobile app, 2025 |
@@ -38,6 +38,7 @@ npm run preview  # preview the production build
 | `/work/brandit` | Brandit, e-commerce, 2024 |
 | `/work/chef4me-web` | Chef4me Web, user marketplace, 2024 |
 | `/work/bubble` | Bubble, legal case management, 2023 |
+| `/work/securecomply` | SecureComply, compliance workspace, 2026 |
 | `/about` | Bio, numbers, toolkit, journey, principles |
 | `/contact` | Email, WhatsApp-style message composer, FAQ |
 | `*` | 404 with a way back |
@@ -179,6 +180,25 @@ placeholder shield drawn in `currentColor`; swap in the real logo when it is ava
 
 > **Contact email:** `src/site.js` currently uses `deoluwadeoye1@gmail.com`. Update the `email` field
 > there if you'd rather use a custom-domain address.
+
+## Branches and deploys
+
+One rule: `main` is what visitors see. Nothing lands there until it has been looked at on a preview URL.
+
+| Branch | What it is | Vercel |
+| --- | --- | --- |
+| `main` | The live site, `adeoluwa.site` | Production deployment |
+| `dev` | Work that is finished and reviewed, ready to go live | Preview, the staging link |
+| `feature/<thing>` | One piece of work, short-lived | A preview per push or pull request |
+
+Start each piece of work on a `feature/` branch off `dev`, check it on its own preview URL, then merge
+it into `dev` for the stable staging link. When `dev` looks right, merge it into `main`, the only branch
+that deploys to production. Urgent fixes branch from `main` as `hotfix/<thing>` and merge into both
+`main` and `dev` so the two never drift.
+
+Vercel builds every branch, so previews need no extra setup, and preview deployments sit behind Vercel
+SSO without touching the live domain. There is no separate staging branch: `dev` and its preview are
+staging, `main` is production.
 
 ## Deploy
 
