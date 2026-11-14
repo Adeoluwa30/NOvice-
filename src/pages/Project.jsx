@@ -4,6 +4,7 @@ import ScrollProgress from "../components/ScrollProgress";
 import Reveal from "../components/Reveal";
 import ProjectThumb from "../components/ProjectThumb";
 import AutoVideo from "../components/AutoVideo";
+import BeforeAfter from "../components/BeforeAfter";
 import SlideText from "../components/SlideText";
 import CTA from "../components/CTA";
 import { getNextProject, getProject, projectsIn } from "../data/projects";
@@ -146,6 +147,23 @@ export default function Project() {
           <h2 className="case-challenge">{project.challenge}</h2>
         </section>
 
+        {/* How the work was actually done. A case study earns trust by showing
+            the order of decisions, not only the finished screens. */}
+        {project.process?.length ? (
+          <section className="case-block case-block--process">
+            <p className="eyebrow">(How I worked)</p>
+            <ol className="process">
+              {project.process.map((step, i) => (
+                <li key={step.label}>
+                  <span className="process__n">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="process__label">{step.label}</h3>
+                  <p className="process__text">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
         {project.chapters.map((chapter, i) => (
           <section
             key={chapter.title}
@@ -162,9 +180,15 @@ export default function Project() {
 
             {/* A chapter with no visual is text only: an empty placeholder panel
                 read as a missing image, especially at full desktop width. */}
-            {chapter.images || chapter.video || chapter.image ? (
+            {chapter.compare || chapter.images || chapter.video || chapter.image ? (
               <Reveal className="chapter__media" delay={80}>
-                {chapter.images ? (
+                {chapter.compare ? (
+                  <BeforeAfter
+                    before={chapter.compare.before}
+                    after={chapter.compare.after}
+                    note={chapter.note}
+                  />
+                ) : chapter.images ? (
                   <div className="chapter__duo">
                     {chapter.images.map((image) => (
                       <figure
@@ -187,7 +211,9 @@ export default function Project() {
                     <AutoVideo video={chapter.video} label={chapter.alt || chapter.title} />
                   </figure>
                 ) : chapter.image ? (
-                  <figure className="chapter__figure">
+                  <figure
+                    className={`chapter__figure ${chapter.compact ? "chapter__figure--compact" : ""}`}
+                  >
                     <img
                       className="chapter__img"
                       src={chapter.image}
@@ -198,7 +224,7 @@ export default function Project() {
                     />
                   </figure>
                 ) : null}
-                {chapter.note && <figcaption>{chapter.note}</figcaption>}
+                {!chapter.compare && chapter.note && <figcaption>{chapter.note}</figcaption>}
               </Reveal>
             ) : null}
           </section>

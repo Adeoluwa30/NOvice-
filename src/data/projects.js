@@ -43,6 +43,20 @@ const catalogue = [
       "Hiring, ordering and quoting are three different jobs. They had to live in one app without it feeling like three apps stitched together.",
     cover: img("chef-user", "hero"),
     thumb: "/assets/thumbs/chef-user.webp",
+    process: [
+      {
+        label: "Start with the hesitation",
+        text: "The question was never the menu, it was whether a stranger could be trusted with the kitchen. The work started there: reviews, ratings and proximity before food.",
+      },
+      {
+        label: "Split the three behaviours",
+        text: "Hiring, ordering and quoting each got their own logic, while navigation, vocabulary and components stayed shared across all three.",
+      },
+      {
+        label: "Rehearse the long path",
+        text: "The quote and checkout flows were walked end to end until every screen asked for one decision, and nothing arrived as a surprise.",
+      },
+    ],
     chapters: [
       {
         eyebrow: "Trust",
@@ -71,6 +85,9 @@ const catalogue = [
           "A one-day hire needs a date, a time and a guest count. A multi-day hire needs a weekly schedule, repeat menus and more. I designed a separate path for each, so the app only ever asks for what that event actually needs.",
         image: img("chef-user", "quote"),
         alt: "Chef4me event time and guest count selection cards",
+        // A capture this dense is shown smaller than the full-width screens, so
+        // the interface stays sharp instead of being blown up.
+        compact: true,
         note: "Short for simple hires, complete for complex ones.",
       },
       {
@@ -138,6 +155,20 @@ const catalogue = [
       "How do you help a chef run a business in the minutes between cooking? That question shaped every screen.",
     cover: img("chef-chef", "hero"),
     thumb: "/assets/thumbs/chef-chef.webp",
+    process: [
+      {
+        label: "Design from the counter",
+        text: "Chefs work standing, between services, with a kitchen behind them. Every layout was judged at that distance, not on a desktop mockup.",
+      },
+      {
+        label: "One screen, one job",
+        text: "Orders, menus, earnings and logistics each got a screen of their own, so no two of them compete for the same attention.",
+      },
+      {
+        label: "Sell the upgrade inside the product",
+        text: "Instead of a feature list, Premium is shown as the storefront, assets and URL a chef would actually get.",
+      },
+    ],
     chapters: [
       {
         eyebrow: "Approach",
@@ -231,6 +262,20 @@ const catalogue = [
       "Ordering on WhatsApp felt fast, until it wasn't. The store had to save customers time and make the brand look as credible as its clothes.",
     cover: img("brandit", "hero"),
     thumb: "/assets/thumbs/brandit.webp",
+    process: [
+      {
+        label: "Read the threads",
+        text: "Every order was a WhatsApp conversation, so the design started by mapping what customers already asked and where the conversation stalled.",
+      },
+      {
+        label: "Build the storefront",
+        text: "Catalogue, product page and account were designed to answer price, fabric, size and delivery without anyone having to reply.",
+      },
+      {
+        label: "Remove the surprises",
+        text: "Shipping, payment and totals moved in front of the confirmation, where they can still change a decision.",
+      },
+    ],
     chapters: [
       {
         eyebrow: "Shift",
@@ -333,6 +378,20 @@ const catalogue = [
       "A mobile app asks for commitment before it gives value. The web experience had to give value first, and make signing up feel like a choice, not a toll.",
     cover: img("chef-web", "hero"),
     thumb: "/assets/thumbs/chef-web.webp",
+    process: [
+      {
+        label: "Remove the download",
+        text: "The first job was letting someone evaluate a chef before creating an account, so signing up became a choice rather than a toll.",
+      },
+      {
+        label: "Search like a craving",
+        text: "People arrive with a dish, a budget or a date. Search covers chef name, cuisine, availability and distance, not database categories.",
+      },
+      {
+        label: "Let the profile decide",
+        text: "Photos, reviews, bio and menu sit together, so the choice can be made without a conversation.",
+      },
+    ],
     chapters: [
       {
         eyebrow: "Access",
@@ -423,6 +482,20 @@ const catalogue = [
       "Lawyers work in teams, but their tools don't. Visibility, ownership and deadlines all live in different places.",
     cover: "/assets/thumbs/bubble.webp",
     thumb: "/assets/thumbs/bubble.webp",
+    process: [
+      {
+        label: "Watch a chamber work",
+        text: "Cases, documents and deadlines were traced through the threads and notes lawyers already use, before any screen was drawn.",
+      },
+      {
+        label: "Model the matter",
+        text: "Roles, access and case stages were designed first, because permissions decide what an interface may show.",
+      },
+      {
+        label: "Make the deadline visible",
+        text: "Tasks roll into a calendar tied to court stages, and the home view answers one question: what needs me today?",
+      },
+    ],
     chapters: [
       {
         eyebrow: "Structure",
@@ -516,6 +589,20 @@ const catalogue = [
       "The product added work instead of removing it. Six frameworks, twelve spreadsheets, and a next step that was never on screen.",
     cover: "/assets/securecomply/hero.webp",
     thumb: "/assets/thumbs/securecomply.webp",
+    process: [
+      {
+        label: "Five passes before any screens",
+        text: "A product walk as a customer, a staging audit of every screen, the regulators (CBN, NDPA, ISO 27001, PCI DSS), how Vanta, Drata and Secureframe onboard, and weekly reviews with the founder and engineering lead.",
+      },
+      {
+        label: "Write the rules down",
+        text: "Five principles decided every screen: answers before questions, one next step, write once and count everywhere, never a zero, and the same screen for every role.",
+      },
+      {
+        label: "Build one system for 1,570 screens",
+        text: "Figma variables and conditions carried those rules across frameworks, roles and plans, and every weekly review was checked against them.",
+      },
+    ],
     chapters: [
       {
         eyebrow: "Onboarding",
@@ -540,33 +627,33 @@ const catalogue = [
         title: "The worst screen in the product",
         body:
           "Controls is where a compliance team spends its day, and on staging it was one long table: every framework, every control, every status, in the same undifferentiated list. It now opens on the framework being worked on, with the score, what is passing, failing or not assessed, and only the controls that belong to that person. The question itself asks one thing at a time, split into Questions, Evidence and Activity, so answering no longer means scrolling a wall of fields.",
-        images: [
-          {
+        compare: {
+          before: {
             src: img("securecomply", "controls-before"),
-            alt: "The old SecureComply controls table",
+            alt: "The old SecureComply controls table: every framework and control in one long list",
           },
-          {
+          after: {
             src: img("securecomply", "controls-after"),
-            alt: "The rebuilt controls screen with a framework rail and status counts",
+            alt: "The rebuilt controls screen with a framework rail, the score and the person's own controls",
           },
-        ],
-        note: "Before: one table for everything. After: the framework, the score and the person's own controls.",
+        },
+        note: "One table for everything, and the screen that replaced it.",
       },
       {
         eyebrow: "Gaps",
         title: "From a list of failures to a plan",
         body:
           "A gap list tells you what is wrong. It does not tell you what to do. Each gap now shows the points it would add to the score, the specific action that closes it and who owns it, ordered by how much it moves the number. Uploading one log can be worth more than answering ten questions, and the screen says so before anyone starts.",
-        images: [
-          {
+        compare: {
+          before: {
             src: img("securecomply", "gaps-before"),
-            alt: "The old gaps screen, grouped by cause",
+            alt: "The old gaps screen: failures grouped by cause, with no next step",
           },
-          {
+          after: {
             src: img("securecomply", "gaps-after"),
-            alt: "The rebuilt gaps screen, ranked by the points each fix adds",
+            alt: "The rebuilt gaps screen with each fix ranked by the points it adds to the score",
           },
-        ],
+        },
         note: "The grouped list, and the ranked plan that replaced it.",
       },
       {

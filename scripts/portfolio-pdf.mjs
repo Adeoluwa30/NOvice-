@@ -930,7 +930,11 @@ function homeDocument() {
 function caseStudyDocument(project) {
   const chapters = project.chapters
     .map((chapter, index) => {
-      const media = chapter.images
+      const media = chapter.compare
+        ? `<div class="figures">${[chapter.compare.before, chapter.compare.after]
+            .map((image) => img(image.src, image.alt, figureWidth(image.src, 84, 128)))
+            .join("")}</div>`
+        : chapter.images
         ? `<div class="figures">${chapter.images
             .map((image) => img(image.src, image.alt, figureWidth(image.src, 84, 128)))
             .join("")}</div>`
@@ -1000,6 +1004,28 @@ function caseStudyDocument(project) {
     )
     .join("");
 
+  // The site shows this as a three-step strip under the challenge; in print it
+  // reuses the outcome grid so the two documents read as one system.
+  const processBlock = (project.process || []).length
+    ? `
+  <section class="outcomes process">
+    <div class="sec__head">
+      <p class="eyebrow">(How I worked)</p>
+      <p class="sec__note">The order of decisions</p>
+    </div>
+    <div class="outcomes__grid">${project.process
+      .map(
+        (step, index) => `
+      <div class="outcome">
+        <span class="outcome__n">0${index + 1}</span>
+        <h4>${esc(step.label)}</h4>
+        <p>${esc(step.text)}</p>
+      </div>`
+      )
+      .join("")}</div>
+  </section>`
+    : "";
+
   return `
   <section class="cs-cover">
     <div>
@@ -1035,6 +1061,8 @@ function caseStudyDocument(project) {
       <p class="cs-quote__sign">${esc(site.name)} — ${esc(project.role)}</p>
     </section>
   </section>
+
+  ${processBlock}
 
   ${chapters}
 

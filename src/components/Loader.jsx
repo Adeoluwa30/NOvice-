@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import Logo from "./Logo";
 
-const DURATION = 1300;
+// The intro is the brand mark animation: 3.5s, portrait, drawn on near-black.
+// The video carries its own background, so the loader wears the same one and
+// the frame has no visible edge.
+const DURATION = 3500;
 
 export default function Loader({ onDone }) {
   const [progress, setProgress] = useState(0);
   const [leaving, setLeaving] = useState(false);
-  const startRef = useRef(0);
   const doneRef = useRef(false);
+  const videoRef = useRef(null);
 
   const finish = (instant = false) => {
     if (doneRef.current) return;
@@ -19,35 +21,42 @@ export default function Loader({ onDone }) {
 
   useEffect(() => {
     document.body.classList.add("is-locked");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       finish(true);
       return undefined;
     }
 
-    startRef.current = performance.now();
+    // Muted autoplay is allowed everywhere, but a battery saver can still
+    // reject it, and the intro has to end either way.
+    const video = videoRef.current;
+    if (video) {
+      const played = video.play();
+      if (played && typeof played.catch === "function") played.catch(() => {});
+    }
+
+    const start = performance.now();
     let frame;
     const tick = (now) => {
-      const elapsed = now - startRef.current;
-      const raw = Math.min(1, elapsed / DURATION);
-      const eased = 1 - Math.pow(1 - raw, 2.2);
-      setProgress(Math.round(eased * 100));
-      if (raw < 1) {
-        frame = requestAnimationFrame(tick);
-      } else {
-        window.setTimeout(() => finish(), 260);
-      }
+      const raw = Math.min(1, (now - start) / DURATION);
+      setProgress(Math.round((1 - Math.pow(1 - raw, 2.2)) * 100));
+      if (raw < 1) frame = requestAnimationFrame(tick);
+      else finish();
     };
     frame = requestAnimationFrame(tick);
 
+    // A slow or blocked video file must not trap anyone on a black screen.
+    const timer = window.setTimeout(() => finish(), DURATION + 1200);
+
     const skip = () => {
-      if (performance.now() - startRef.current > 350) finish(true);
+      if (performance.now() - start > 350) finish(true);
     };
     window.addEventListener("keydown", skip);
     window.addEventListener("pointerdown", skip);
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
       window.removeEventListener("keydown", skip);
       window.removeEventListener("pointerdown", skip);
       document.body.classList.remove("is-locked");
@@ -56,7 +65,7 @@ export default function Loader({ onDone }) {
 
   return (
     <div
-      className={`loader ${leaving ? "is-leaving" : ""} ${progress > 8 ? "is-visible" : ""}`}
+      className={`loader ${leaving ? "is-leaving" : ""} ${progress > 6 ? "is-visible" : ""}`}
       aria-hidden="true"
     >
       <div className="loader__grid">
@@ -65,20 +74,23 @@ export default function Loader({ onDone }) {
       </div>
 
       <div className="loader__center">
-        <div className="loader__logo">
-          <Logo size={220} />
-        </div>
-        <div className="loader__word">
-          {["A", "d", "E"].map((letter, i) => (
-            <span key={letter} style={{ "--i": i }}>
-              {letter}
-            </span>
-          ))}
-        </div>
+        <video
+          ref={videoRef}
+          className="loader__mark"
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          poster="/assets/brand/loader-poster.webp"
+          onEnded={() => finish()}
+        >
+          <source src="/assets/brand/loader.webm" type="video/webm" />
+          <source src="/assets/brand/loader.mp4" type="video/mp4" />
+        </video>
       </div>
 
       <div className="loader__grid loader__grid--bottom">
-        <span>Interface &amp; Experience Designer</span>
+        <span>Product &amp; Motion Designer</span>
         <span className="loader__bar" style={{ "--progress": progress / 100 }}>
           <span />
         </span>

@@ -31,9 +31,9 @@ export default function App() {
   // within the same session go straight to the page.
   const [loading, setLoading] = useState(() => {
     if (typeof window === "undefined") return false;
-    // A prerendered page is already on screen, so an intro overlay would only
-    // hide content the visitor can already read.
-    if (window.__ADE_PRERENDERED) return false;
+    // The intro is the brand mark animation, so it plays once per session even
+    // on a prerendered page. It is skipped entirely for reduced motion, and a
+    // click or key anywhere ends it early.
     try {
       return !window.sessionStorage.getItem("ade-visited");
     } catch (error) {
