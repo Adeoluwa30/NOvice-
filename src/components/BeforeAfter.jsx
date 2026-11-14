@@ -9,7 +9,6 @@ import { useState } from "react";
  */
 export default function BeforeAfter({ before, after, note }) {
   const [showAfter, setShowAfter] = useState(false);
-  const stage = showAfter ? after : before;
 
   return (
     <figure className="compare">
@@ -72,9 +71,6 @@ export default function BeforeAfter({ before, after, note }) {
             <span aria-hidden="true">→</span>
           </span>
         )}
-        <span className="compare__caption" aria-hidden="true">
-          {stage === after ? "After" : "Before"}
-        </span>
       </button>
 
       {note && <figcaption className="compare__note">{note}</figcaption>}
