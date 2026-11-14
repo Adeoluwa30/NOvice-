@@ -31,11 +31,11 @@ export default function App() {
   // within the same session go straight to the page.
   const [loading, setLoading] = useState(() => {
     if (typeof window === "undefined") return false;
-    // The intro is the brand mark animation, so it plays once per session even
-    // on a prerendered page. It is skipped entirely for reduced motion, and a
-    // click or key anywhere ends it early.
+    // The intro is the brand mark animation, so it plays on a first visit and
+    // never again in that browser. It is skipped entirely for reduced motion,
+    // and a click or key anywhere ends it early.
     try {
-      return !window.sessionStorage.getItem("ade-visited");
+      return !window.localStorage.getItem("ade-intro-seen");
     } catch (error) {
       return true;
     }
@@ -60,7 +60,7 @@ export default function App() {
   const finishLoading = () => {
     setLoading(false);
     try {
-      window.sessionStorage.setItem("ade-visited", "1");
+      window.localStorage.setItem("ade-intro-seen", "1");
     } catch (error) {
       /* storage can be unavailable in private mode */
     }

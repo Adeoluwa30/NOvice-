@@ -631,14 +631,15 @@ button:hover .stext__ch::after {
   position: fixed;
   inset: 0;
   z-index: 300;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(18px, 3vw, 36px);
+  /* The animation is the whole screen: nothing else is drawn over it. */
+  display: grid;
+  place-items: center;
+  padding: 0;
   /* The mark animation is drawn on #0c0c0c, so the load wears exactly that
      colour and the video frame has no visible edge. */
   background: #0c0c0c;
   color: #f1eee8;
+  overflow: hidden;
   transform: translateY(0);
   transition: transform 0.95s var(--ease-io);
 }
