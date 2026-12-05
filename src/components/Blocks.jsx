@@ -197,6 +197,7 @@ export function Block({ block }) {
     case "decision":
       return (
         <div className="decision">
+          {block.eyebrow && <p className="decision__eyebrow">{block.eyebrow}</p>}
           <h3 className="h3">{`${block.n}. ${block.title}`}</h3>
           {block.blocks.map((child, i) => (
             <Block block={child} key={i} />

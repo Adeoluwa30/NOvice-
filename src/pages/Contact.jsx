@@ -114,7 +114,7 @@ export default function Contact() {
             <div className="composer__head">
               <img
                 className="composer__avatar"
-                src="/assets/portrait-700.webp"
+                src="/assets/avatar-160.webp"
                 alt=""
                 width="40"
                 height="40"

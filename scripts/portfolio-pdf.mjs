@@ -5,7 +5,7 @@
 // Produces three A4 documents in /exports:
 //   - the home page as a portfolio overview
 //   - the Chef4me User (mobile app) case study
-//   - the Chef4me Chef (web app) case study
+//   - the Chef4me Web (customer + chef) case study
 //
 // Each document is laid out like one continuous editorial document on the
 // site's Night theme (its own paging is only the paper), with real text, the
@@ -777,7 +777,7 @@ const colophon = (label) => `
 /* --------------------------------------------------------------- home doc */
 
 function homeDocument() {
-  const workCards = projects
+  const workCards = projectsIn("product")
     .map(
       (project) => `
       <article class="card">
@@ -1120,7 +1120,7 @@ const documents = [
     title: `${site.name} — Portfolio 2026`,
     html: () => documentHtml(`${site.name} — Portfolio 2026`, homeDocument()),
   },
-  ...["chef4me-user", "chef4me-chef", "securecomply"].map((slug) => {
+  ...["chef4me-user", "chef4me-web", "securecomply"].map((slug) => {
     const project = projects.find((item) => item.slug === slug);
     const title = `${site.name} — ${project.title} case study`;
     return {

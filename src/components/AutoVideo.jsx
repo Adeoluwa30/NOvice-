@@ -34,12 +34,13 @@ export default function AutoVideo({ video, label }) {
   return (
     <video
       ref={ref}
-      className="auto-video"
+      className={`auto-video ${video.height >= video.width ? "auto-video--tall" : ""}`}
       poster={video.poster}
       width={video.width}
       height={video.height}
       muted
       loop
+      controls={video.controls || undefined}
       playsInline
       preload="none"
       aria-label={label}

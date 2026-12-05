@@ -6,6 +6,11 @@
       "source": "/graphics",
       "destination": "/work/graphics",
       "permanent": true
+    },
+    {
+      "source": "/work/chef4me-chef",
+      "destination": "/work/chef4me-web",
+      "permanent": true
     }
   ],
   "headers": [

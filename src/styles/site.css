@@ -640,14 +640,10 @@ ul {
 
 .hero__portrait img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: 50% 20%;
-  background: var(--bg);
-  filter: grayscale(1) contrast(1.04);
-  /* Soft edges: the photo dissolves into the white page instead of sitting in a box. */
-  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 42%, #000 52%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 78% at 50% 42%, #000 52%, transparent 100%);
+  /* The photo is cut out and already fades into white, so it needs no frame or mask. */
 }
 
 .hero__portrait figcaption {
@@ -1511,11 +1507,27 @@ ul {
   color: var(--accent);
 }
 
+.decision__eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--soft);
+}
+
 /* Case-study media */
 .cs-figure img,
 .cs-figure video {
   width: 100%;
   border-radius: 12px;
+}
+
+/* Vertical and square films stay a readable size instead of filling the column. */
+.cs-figure video.auto-video--tall {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(80vh, 860px);
+  margin-inline: auto;
 }
 
 .cs-figure--compact .plate {

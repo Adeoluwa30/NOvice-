@@ -159,7 +159,7 @@ const tabs = {
     schema: () => workSchema(pageMeta.work),
     count: pad(projectsIn("product").length),
     title: "Selected work",
-    lede: "Six case studies, six different problems, each designed end to end: the research, the flows, the interface and the details that make it feel finished.",
+    lede: "Five case studies, five different problems, each designed end to end: the research, the flows, the interface and the details that make it feel finished.",
     Content: ProductTab,
   },
   graphics: {

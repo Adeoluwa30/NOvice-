@@ -407,7 +407,7 @@ export function storyFor(project) {
     sections.push({
       id: "decisions",
       kicker: "Key decisions",
-      title: `${counted[decisions.length] || decisions.length} decisions that shaped the product`,
+      title: `${counted[decisions.length] || decisions.length} decisions that shaped the ${project.track === "motion" ? "film" : "product"}`,
       blocks: decisions.map((chapter, i) => ({
         type: "decision",
         n: i + 1,

@@ -45,7 +45,7 @@ export default function Home() {
             srcSet="/assets/portrait-700.webp 700w, /assets/portrait-1100.webp 1100w, /assets/portrait-1400.webp 1400w"
             sizes="(max-width: 860px) 280px, 360px"
             width="1400"
-            height="1874"
+            height="1867"
             alt="Portrait of Adeoluwa Adeoye, product designer in Lagos"
             fetchPriority="high"
             decoding="async"

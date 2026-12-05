@@ -134,58 +134,103 @@ const catalogue = [
         a: "They are genuinely different jobs, so they were separated before checkout instead of merged into one address field. Choosing the method first removes ambiguous addresses and surprise fees at the final step.",
       },
     ],
-    next: "chef4me-chef",
+    next: "chef4me-web",
   },
   {
-    slug: "chef4me-chef",
-    headline: "Chef4me Chef: running a kitchen business between services",
+    slug: "chef4me-web",
+    headline: "Chef4me on the web: both sides of the marketplace",
     index: "02",
-    title: "Chef4me Chef",
+    title: "Chef4me Web",
     display: "Chef4me",
-    displayAccent: "Chef",
+    displayAccent: "Web",
     kind: "Food · Web App",
-    tone: "ink",
+    tone: "cream",
     discipline: "Product Design",
-    year: "2025",
+    year: "2024–2025",
     client: "Chef4me",
     industry: "Food & Hospitality",
     role: "UI/UX Design, Design System",
     platform: "Web App",
-    scope: "Dashboard, storefront & premium",
+    scope: "Customer marketplace & chef dashboard",
     tagline:
-      "A web app where chefs manage orders, menus, earnings and their storefront, all from one place.",
+      "Both sides of Chef4me on the web: customers find and book a chef without downloading anything, and chefs run their business from one dashboard.",
     summary:
-      "Many chefs would rather run their business from a bigger screen. The Chef4me web app gives them one place to take orders, update menus and their food gallery, track payments and talk to clients, whether they are at home, in a kitchen or at an event. It had to be quick to learn, even for chefs who don't think of themselves as tech-savvy.",
+      "Chef4me on the web has two sides. Customers can find a chef, customise an order and check out without installing an app or creating an account first. Chefs get one place to take orders, answer quote requests, update menus, track earnings and grow their storefront. I designed both, so a request made on one side arrives in a form the other side can act on.",
     challenge:
-      "How do you help a chef run a business in the minutes between cooking? That question shaped every screen.",
-    cover: img("chef-chef", "hero"),
-    thumb: "/assets/thumbs/chef-chef.webp",
+      "A mobile app asks for commitment before it gives value, and a chef has only minutes between services. The web had to give customers value first, and give chefs a back office they can run from across a kitchen counter.",
+    cover: img("chef-web", "hero"),
+    thumb: "/assets/thumbs/chef-web.webp",
     process: [
       {
+        label: "Remove the download",
+        text: "Customers can judge a chef before creating an account, so signing up becomes a choice rather than a toll.",
+      },
+      {
         label: "Design from the counter",
-        text: "Chefs work standing, between services, with a kitchen behind them. Every layout was judged at that distance, not on a desktop mockup.",
+        text: "Chefs work standing, between services. Every chef screen was judged at that distance, not on a desktop mockup.",
       },
       {
-        label: "One screen, one job",
-        text: "Orders, menus, earnings and logistics each got a screen of their own, so no two of them compete for the same attention.",
-      },
-      {
-        label: "Sell the upgrade inside the product",
-        text: "Instead of a feature list, Premium is shown as the storefront, assets and URL a chef would actually get.",
+        label: "One request, two views",
+        text: "An order or a quote is designed as one object seen from two sides: what the customer asks for is exactly what the chef sees and answers.",
       },
     ],
     chapters: [
       {
-        eyebrow: "Approach",
+        eyebrow: "Customer · Access",
+        title: "Open by default",
+        body:
+          "No download and no account wall. Visitors land straight in the marketplace, with cuisines, chefs, availability and prices in view. Everything the app can do, the web can do, so a first-time visitor can judge the product in seconds.",
+        image: img("chef-web", "access"),
+        alt: "Chef4me web marketplace with search, cuisine categories and chef listings",
+        note: "The marketplace is the home page: no wall between the visitor and the first chef.",
+      },
+      {
+        eyebrow: "Customer · Discovery",
+        title: "Search that matches intent",
+        body:
+          "People don't browse chefs by category; they arrive with a craving, a budget or a date. Search covers name, cuisine, availability and distance, and the filters stay out of the way until they are needed.",
+        image: img("chef-web", "search"),
+        alt: "Chef4me web search with filter, cuisine categories and chef cards",
+        note: "One search field, six cuisines and the shortlist underneath.",
+      },
+      {
+        eyebrow: "Customer · Trust",
+        title: "The chef profile at the centre",
+        body:
+          "The chef profile is where people decide. Photos, reviews, bio and the menu sit together, so a customer can trust the chef and take the next step without a conversation.",
+        image: img("chef-web", "profile"),
+        alt: "Chef4me web storefront with a chef's menu and a dish detail panel",
+        note: "A chef's menu, story and order panel in one continuous page.",
+      },
+      {
+        eyebrow: "Customer · Continuity",
+        title: "Chat that keeps the thread",
+        body:
+          "Order a meal, hire a chef or request a quote: the built-in chat keeps every request in one thread, filtered by hires, quotes and orders, so nothing gets lost between the first message and the final confirmation.",
+        image: img("chef-web", "chat"),
+        alt: "Chef4me web chat with conversations filtered by hire, quote and order",
+        note: "Each conversation is tagged with the request it belongs to.",
+      },
+      {
+        eyebrow: "Customer · Account",
+        title: "A dietary profile, so the chef doesn't have to ask",
+        body:
+          "Preferences, allergies and dietary restrictions live on the customer's profile and travel with every order and quote. The chef sees them before cooking, and the customer never repeats them in chat.",
+        image: img("chef-web", "account"),
+        alt: "Chef4me web profile with contact details and a dietary profile for preferences, allergies and restrictions",
+        note: "Said once, carried into every order.",
+      },
+      {
+        eyebrow: "Chef · Dashboard",
         title: "Approachable, not overwhelming",
         body:
-          "Chefs work on their feet, in busy kitchens. The dashboard had to be readable at a glance from across a counter, not studied at a desk. Clear hierarchy, generous spacing and a calm visual style keep it from feeling like accounting software.",
+          "On the other side of the marketplace, chefs work on their feet in busy kitchens. The dashboard had to be readable at a glance from across a counter, not studied at a desk. Clear hierarchy, generous spacing and a calm visual style keep it from feeling like accounting software.",
         image: img("chef-chef", "tablet"),
         alt: "Chef4me chef dashboard on a tablet on a marble kitchen counter",
         note: "The dashboard, in the room where the work actually happens.",
       },
       {
-        eyebrow: "Structure",
+        eyebrow: "Chef · Menus",
         title: "Built around how chefs work",
         body:
           "Some chefs deliver meals; others cook in clients' homes. One interface serves both by showing only what applies: menus, discounts and promotions appear where they are relevant and stay out of the way when they are not.",
@@ -194,70 +239,61 @@ const catalogue = [
         note: "A powerful back office that still feels simple.",
       },
       {
-        eyebrow: "Clarity",
-        title: "Everything in its place",
+        eyebrow: "Chef · Quotes",
+        title: "Answering a catering request with a menu",
         body:
-          "Orders, earnings, ratings and availability sit in one readable view. Storefront settings are grouped by the job they do, so changing a price or publishing a menu never means digging through settings.",
-        image: img("chef-chef", "monitor"),
-        alt: "Chef4me storefront management on a desktop monitor",
-        note: "A storefront a chef can update between services.",
+          "When a customer requests a quote, the chef answers with a menu, not a number in a chat. The Create Menu side sheet opens over the request, keeps the event type, service style, guest count and the customer's dietary profile in view, and lets the chef build options course by course with a price per guest.",
+        image: img("chef-chef", "create-menu"),
+        alt: "Chef4me Create Menu side sheet over the quotes list, with courses, meal options and price per guest",
+        note: "The customer's request stays in view while the chef builds the answer.",
       },
       {
-        eyebrow: "Growth",
+        eyebrow: "Chef · Growth",
         title: "Premium, made simple",
         body:
-          "Chef4me Premium gives chefs a personalised storefront, business assets and a custom URL. The upgrade had to feel worth it, not complicated, so each screen shows what Premium would change for that chef instead of listing features.",
+          "Chef4me Premium gives chefs a personalised storefront, business assets and a custom URL. Each screen shows what Premium would change for that chef instead of listing features, so the upgrade feels worth it, not complicated.",
         image: img("chef-chef", "premium"),
         alt: "Chef4me Premium upgrade screen on a marble background",
         note: "Selling an upgrade by showing the outcome, not the feature list.",
       },
       {
-        eyebrow: "Quotes",
-        title: "Answering a catering request with a menu",
-        body:
-          "When a customer asks for a quote, the chef answers with a menu, not a number in a chat. The Create Menu side sheet opens over the request, keeps the event type, service style and guest count in view, and lets the chef build options course by course with the price per guest. The customer gets a menu they can compare; the chef never retypes the brief.",
-        image: img("chef-chef", "create-menu"),
-        alt: "Chef4me Create Menu side sheet over the quotes list, with courses, meal options and price per guest",
-        note: "The request stays in view while the chef builds the answer.",
-      },
-      {
-        eyebrow: "Onboarding",
+        eyebrow: "Chef · Onboarding",
         title: "A Prep Room for new chefs",
         body:
-          "A new chef does not know what makes a storefront sell. The Prep Room is a short guided tour plus a library of guides (building a storefront, credentials, a first impression that counts) alongside the Premium and marketplace cards, so learning the product and growing the business sit on the same page.",
+          "A new chef does not know what makes a storefront sell. The Prep Room is a short guided tour plus a library of guides (building a storefront, credentials, a first impression that counts) next to the Premium and marketplace cards, so learning the product and growing the business sit on the same page.",
         image: img("chef-chef", "prep-room"),
         alt: "Chef4me Prep Room with storefront guides and cards for Premium and the marketplace, during a guided tour",
         note: "Guides and a short tour, next to the work they explain.",
       },
     ],
     quote:
-      "The goal was a management tool that feels approachable, not overwhelming, for someone who would rather be cooking.",
+      "Designing both sides meant every request had to make sense twice: once to the customer asking, once to the chef answering.",
     outcomes: [
       {
-        label: "One place",
-        text: "Orders, menus, earnings and kitchen logistics brought into a single, coherent workspace.",
+        label: "No download",
+        text: "A frictionless way into Chef4me for customers who aren't ready to install an app.",
       },
       {
-        label: "Less friction",
-        text: "Conditional content blocks and progressive disclosure keep the interface clean as features grow.",
+        label: "One workspace",
+        text: "Orders, quotes, menus, earnings and storefront brought into a single place for chefs.",
       },
       {
-        label: "A clear upgrade",
-        text: "A premium flow that communicates value through the product itself rather than a feature list.",
+        label: "Connected",
+        text: "Requests, dietary profiles and quotes carry from the customer side to the chef side without retyping.",
       },
     ],
     faqs: [
       {
-        q: "Why a web app for chefs instead of a phone app?",
-        a: "Chefs manage menus, orders and earnings at a desk or counter, often between services. A larger canvas keeps the whole business visible at once instead of burying it behind tabs on a phone.",
+        q: "Why build a web app when Chef4me already had a mobile app?",
+        a: "The mobile app asks for a download before it gives any value. The web lets a first-time visitor evaluate chefs, prices and availability immediately, and gives chefs a larger canvas to run their business between services.",
+      },
+      {
+        q: "How do you design one product for two very different users?",
+        a: "By treating each request as one object seen from two sides. What a customer fills in (event, guests, dietary needs) is exactly what the chef sees when answering, so neither side has to ask twice.",
       },
       {
         q: "How do you design a dashboard for someone who is also cooking?",
-        a: "By working at a glance. Clear hierarchy, generous spacing and a calm visual language mean the important numbers read from a counter, not a desk, and the interface never competes with the room it sits in.",
-      },
-      {
-        q: "How was Chef4Me Premium designed?",
-        a: "As an outcome rather than a feature list: a personalised storefront, business assets and a custom URL, shown in the product itself. Each screen answers what Premium would change for that chef.",
+        a: "By working at a glance. Clear hierarchy, generous spacing and a calm visual language mean the important numbers read from a counter, not a desk.",
       },
     ],
     next: "brandit",
@@ -409,148 +445,12 @@ const catalogue = [
         a: "A single page with a persistent order summary, visible shipping costs and familiar payment options. Nothing arrives as a surprise between the cart and the confirmation.",
       },
     ],
-    next: "chef4me-web",
-  },
-  {
-    slug: "chef4me-web",
-    headline: "Chef4me Web: finding a chef without downloading an app",
-    index: "04",
-    title: "Chef4me Web App",
-    display: "Chef4me",
-    displayAccent: "Web",
-    kind: "Food · User Web App",
-    tone: "cream",
-    discipline: "Product Design",
-    year: "2024",
-    client: "Chef4me",
-    industry: "Food & Hospitality",
-    role: "UI/UX Design",
-    platform: "Web App",
-    scope: "Discovery, profiles, chat & account",
-    tagline:
-      "A web version of Chef4me that anyone can use without signing up: find a chef, customise an order and check out.",
-    summary:
-      "The web app is where visitors and members find and book chefs. The aim was to remove the barriers of the mobile app, so people can do everything without downloading anything, and fewer of them drop off before they order. Search covers chef name, cuisine, availability and distance.",
-    challenge:
-      "A mobile app asks for commitment before it gives value. The web experience had to give value first, and make signing up feel like a choice, not a toll.",
-    cover: img("chef-web", "hero"),
-    thumb: "/assets/thumbs/chef-web.webp",
-    process: [
-      {
-        label: "Remove the download",
-        text: "The first job was letting someone evaluate a chef before creating an account, so signing up became a choice rather than a toll.",
-      },
-      {
-        label: "Search like a craving",
-        text: "People arrive with a dish, a budget or a date. Search covers chef name, cuisine, availability and distance, not database categories.",
-      },
-      {
-        label: "Let the profile decide",
-        text: "Photos, reviews, bio and menu sit together, so the choice can be made without a conversation.",
-      },
-    ],
-    chapters: [
-      {
-        eyebrow: "Access",
-        title: "Open by default",
-        body:
-          "No download and no account wall. Visitors land straight in the marketplace, with cuisines, chefs, availability and prices in view. Everything the app can do, the web can do, so a first-time visitor can judge the product in seconds.",
-        image: img("chef-web", "access"),
-        alt: "Chef4me web marketplace with search, cuisine categories and chef listings",
-        note: "The marketplace is the home page: no wall between the visitor and the first chef.",
-      },
-      {
-        eyebrow: "Discovery",
-        title: "Search that matches intent",
-        body:
-          "People don't browse chefs by category; they arrive with a craving, a budget or a date. Search covers name, cuisine, availability and distance, and the filters stay out of the way until they are needed.",
-        image: img("chef-web", "search"),
-        alt: "Chef4me web search with filter, cuisine categories and chef cards",
-        note: "One search field, six cuisines and the shortlist underneath.",
-      },
-      {
-        eyebrow: "Connection",
-        title: "The chef profile at the centre",
-        body:
-          "The chef profile is where people decide. It had to feel welcoming to customers and give chefs room to show their story and their work. Photos, reviews, bios and the menu sit together, so a customer can trust the chef and take the next step.",
-        image: img("chef-web", "profile"),
-        alt: "Chef4me web storefront with a chef's menu and a dish detail panel",
-        note: "A chef's menu, story and order panel in one continuous page.",
-      },
-      {
-        eyebrow: "Continuity",
-        title: "Chat that keeps the thread",
-        body:
-          "Order a meal, hire a chef or request a quote: the built-in chat keeps every request and detail in one thread, filtered by hires, quotes and orders, so nothing gets lost between the first message and the final confirmation.",
-        image: img("chef-web", "chat"),
-        alt: "Chef4me web chat with conversations filtered by hire, quote and order",
-        note: "Each conversation is tagged with the request it belongs to.",
-      },
-      {
-        eyebrow: "Follow-through",
-        title: "Reviews that remember the order",
-        body:
-          "A review is easiest to write when you are reminded what you had. Reviews list every completed meal order, hire and quote with the dish, date and chef attached, so leaving feedback is one button rather than a search through past orders.",
-        image: img("chef-web", "reviews"),
-        alt: "Chef4me web reviews page listing a meal order, a wedding hire and a quote, each with an Add a Review button",
-        note: "Every finished job, ready to review.",
-      },
-      {
-        eyebrow: "Account",
-        title: "A dietary profile, so the chef doesn't have to ask",
-        body:
-          "Preferences, allergies and dietary restrictions live on the customer's profile and travel with every order and quote. A chef sees them before cooking, and the customer never repeats them in chat.",
-        image: img("chef-web", "account"),
-        alt: "Chef4me web profile with contact details and a dietary profile for preferences, allergies and restrictions",
-        note: "Said once, carried into every order.",
-      },
-      {
-        eyebrow: "States",
-        title: "Empty states that point somewhere",
-        body:
-          "A new account has no orders, no quotes and no reviews. Each empty screen gets its own illustration and one action (place an order, request a quote), so the first visit leads somewhere instead of ending on a blank page.",
-        image: img("chef-web", "quotes-empty"),
-        alt: "Chef4me web quotes page empty state with an illustration and a Request a Quote button",
-        note: "Nothing here yet, and the next step to change that.",
-        compact: true,
-      },
-    ],
-    quote:
-      "In the end it came down to trust. Photos, reviews and bios together give a customer the confidence to book.",
-    outcomes: [
-      {
-        label: "Entry",
-        text: "A frictionless way into Chef4me for people who aren't ready to install an app.",
-      },
-      {
-        label: "Discovery",
-        text: "Search and filters built around how people actually choose a chef, not how a database is organised.",
-      },
-      {
-        label: "Trust",
-        text: "Chef profiles that carry story, proof and personality in one place.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Why build a web app when Chef4me already had a mobile app?",
-        a: "The mobile app asks for a download before it gives any value. The web experience lets a first-time visitor evaluate chefs, prices and availability immediately, and treat signing up as a choice rather than a toll.",
-      },
-      {
-        q: "How does search work in the Chef4me web app?",
-        a: "People arrive with a craving, a budget or a date, not a category. Search covers chef name, cuisine, availability and proximity, with filters that stay out of the way until they are needed.",
-      },
-      {
-        q: "What did the chef profile have to do?",
-        a: "Carry trust. Photos, reviews, bios and the menu sit together so a customer can decide without a conversation, while the chat keeps the thread once they do want to talk.",
-      },
-    ],
     next: "bubble",
   },
   {
     slug: "bubble",
     headline: "Bubble: one source of truth for a law firm's cases",
-    index: "05",
+    index: "04",
     title: "Bubble",
     display: "Bubble",
     displayAccent: "",
@@ -678,7 +578,7 @@ const catalogue = [
       { value: "100%", label: "of staging's features kept" },
       { value: "4.79:1", label: "main button contrast, up from 2.63:1" },
     ],
-    index: "06",
+    index: "05",
     title: "SecureComply",
     display: "Secure",
     displayAccent: "Comply",
@@ -835,30 +735,304 @@ const catalogue = [
     ],
     next: "chef4me-user",
   },
+  {
+    slug: "credentia-launch",
+    track: "motion",
+    headline: "Credentia launch films: a product explained in thirty seconds",
+    index: "01",
+    title: "Credentia Launch",
+    display: "Credentia",
+    displayAccent: "Launch",
+    kind: "Motion · Launch films",
+    tone: "cream",
+    discipline: "Motion Design",
+    year: "2026",
+    client: "Credentia",
+    industry: "Civic tech",
+    role: "Motion design, art direction",
+    platform: "Instagram, X, LinkedIn",
+    scope: "Launch film in 9:16 and 1:1, product teaser",
+    tagline:
+      "Short launch films for Credentia that show what the product does (search a life step, see every document, know why and where) using the real interface.",
+    summary:
+      "Credentia tells Nigerians exactly which documents a life step needs: a first passport, a first job, NYSC. For the launch I made a set of short films that walk through the product in the same order a person uses it: search a step, see the full document list, then open one to learn why it's needed and where to get it. Every frame uses the real interface, so the film doubles as a demo.",
+    challenge:
+      "How do you explain a document checklist in thirty seconds, to someone scrolling past, without making it feel like paperwork?",
+    cover: "/assets/motion/credentia-launch-cover.webp",
+    thumb: "/assets/thumbs/credentia-launch.webp",
+    process: [
+      {
+        label: "Follow the product's own order",
+        text: "The film's three beats (search, see, know) are the product's three screens. The story is the user flow.",
+      },
+      {
+        label: "Real UI, not a mock",
+        text: "Every phone in the film shows the shipped interface, so viewers recognise it the moment they open the app.",
+      },
+      {
+        label: "One film, every feed",
+        text: "Built once and recut for vertical stories and square feeds, with type and phone placed to survive both crops.",
+      },
+    ],
+    chapters: [
+      {
+        eyebrow: "Launch film · 9:16",
+        title: "Three beats: search, see, know",
+        body:
+          "The launch film opens on the life steps people actually face (New passport, First job, NYSC), wipes through Credentia purple and lands on the search screen. Each line of type introduces one screen: search any step, see every document you need, know why and where to go.",
+        video: {
+          src: "/assets/motion/credentia-launch.mp4",
+          poster: "/assets/motion/credentia-launch.webp",
+          width: 720,
+          height: 1280,
+          controls: true,
+        },
+        alt: "Credentia vertical launch film moving from life-step tags to search, the NYSC document list and a document detail",
+        note: "Made for stories and reels, where most of Credentia's audience is.",
+      },
+      {
+        eyebrow: "Launch film · 1:1",
+        title: "Recut for the square feed",
+        body:
+          "The same story, rebuilt for a square frame. Type moves beside the phone instead of above it, so neither the headline nor the interface is cropped on feeds that show 1:1.",
+        video: {
+          src: "/assets/motion/credentia-intro.mp4",
+          poster: "/assets/motion/credentia-intro.webp",
+          width: 1080,
+          height: 1080,
+          controls: true,
+        },
+        alt: "Credentia square launch film with headlines beside the phone",
+        note: "Same beats, new layout: the type moves beside the phone.",
+      },
+      {
+        eyebrow: "Teaser",
+        title: "A product teaser built from the interface",
+        body:
+          "A shorter piece made from the product's own parts: the search prompt, the document cards and the checklist, assembled into a rhythm that ends on the Credentia mark. It's for the moments before launch, when there's nothing to download yet.",
+        video: {
+          src: "/assets/motion/credentia-search.mp4",
+          poster: "/assets/motion/credentia-search.webp",
+          width: 720,
+          height: 1280,
+          controls: true,
+        },
+        alt: "Credentia teaser with a search prompt, document cards and a checklist resolving into the logo",
+        note: "The interface's own pieces, cut to a beat.",
+      },
+    ],
+    next: "pocketa",
+  },
+  {
+    slug: "pocketa",
+    track: "motion",
+    headline: "Pocketa: a security feature told as a thirty-second story",
+    index: "02",
+    title: "Pocketa",
+    display: "Pocketa",
+    displayAccent: "Ad",
+    kind: "Motion · Product ad",
+    tone: "ink",
+    discipline: "Motion Design",
+    year: "2026",
+    client: "Avid Motion",
+    industry: "Fintech",
+    role: "Motion design, script, art direction",
+    platform: "Social, 16:9",
+    scope: "Product ad, UI animation",
+    tagline:
+      "A short product ad for a banking app that turns a security feature into a story: somebody tried to get into your account, and the app said no.",
+    summary:
+      "Security features are hard to sell because nothing visible happens when they work. This ad for Pocketa, a banking app, makes the moment visible: a login attempt from an unknown device, the app blocking it, and the money that was at risk. It ends on control (your rules) rather than fear.",
+    challenge:
+      "How do you make people care about a feature whose best outcome is that nothing happens?",
+    cover: "/assets/motion/pocketa-cover.webp",
+    thumb: "/assets/thumbs/pocketa.webp",
+    process: [
+      {
+        label: "Start with the threat",
+        text: "The first line is the event, not the feature: somebody tried to get into your account.",
+      },
+      {
+        label: "Show the save in the UI",
+        text: "The block, the face check and the security settings are animated interface, so the viewer sees exactly where the protection lives.",
+      },
+      {
+        label: "End on control",
+        text: "The amount at risk lands hard, then the ad turns to the user's own rules, so it closes on confidence, not anxiety.",
+      },
+    ],
+    chapters: [
+      {
+        eyebrow: "Product ad · 16:9",
+        title: "Somebody tried. Pocketa said no.",
+        body:
+          "The phone tilts in on a blocked login alert, the face check confirms the owner, and the security screen shows the toggles that made it happen. The ₦432,777 at risk is the one number on screen, in red, before the lime 'Your rules.' resolves it.",
+        video: {
+          src: "/assets/motion/pocketa.mp4",
+          poster: "/assets/motion/pocketa.webp",
+          width: 1280,
+          height: 720,
+          controls: true,
+        },
+        alt: "Pocketa ad: a blocked login alert, a face check, security settings, the amount at risk and the line Your rules",
+        note: "One threat, one save, one number, then the brand.",
+      },
+    ],
+    next: "harbour-court",
+  },
+  {
+    slug: "harbour-court",
+    track: "motion",
+    headline: "Harbour Court: a property launch film that sells the place first",
+    index: "03",
+    title: "Harbour Court",
+    display: "Harbour",
+    displayAccent: "Court",
+    kind: "Motion · Property film",
+    tone: "ink",
+    discipline: "Motion Design",
+    year: "2026",
+    client: "Avid Motion",
+    industry: "Real estate",
+    role: "Edit, typography, motion",
+    platform: "Social, web, 16:9",
+    scope: "Launch film, title design",
+    tagline:
+      "A launch film for a gated housing estate: aerial footage, a quiet serif and a sequence that answers a buyer's questions in the order they ask them.",
+    summary:
+      "Property ads usually lead with price. This film for Harbour Court, a gated estate, leads with the place: 42 plots, one address, a gated community, then the homes, the amenities and only then the price and the call to book an inspection. The typography stays small and calm so the footage does the selling.",
+    challenge:
+      "How do you make a buyer want to visit before they've seen a floor plan?",
+    cover: "/assets/motion/harbour-court-cover.webp",
+    thumb: "/assets/thumbs/harbour-court.webp",
+    process: [
+      {
+        label: "Answer questions in order",
+        text: "Where is it, what is it, what's inside, what does it cost, how do I see it. Each shot answers the next question a buyer has.",
+      },
+      {
+        label: "Let the footage lead",
+        text: "Golden-hour aerials carry the mood; a single serif at small sizes keeps the type from competing with them.",
+      },
+      {
+        label: "End on an action",
+        text: "The film closes on 'Book a site inspection' with a WhatsApp number, not a logo, because the next step is a visit.",
+      },
+    ],
+    chapters: [
+      {
+        eyebrow: "Launch film · 16:9",
+        title: "From the address to the inspection",
+        body:
+          "Aerials establish the estate, the title card lands over the rooftops at golden hour, and each following shot carries one line: the home types, the pool, clubhouse and park, the price from ₦185M with the payment plan, and finally the invitation to book a site inspection.",
+        video: {
+          src: "/assets/motion/harbour-court.mp4",
+          poster: "/assets/motion/harbour-court.webp",
+          width: 1280,
+          height: 720,
+          controls: true,
+        },
+        alt: "Harbour Court launch film: aerials of the estate, title card, homes, amenities, price and a call to book an inspection",
+        note: "Place, homes, amenities, price, visit: the order a buyer thinks in.",
+      },
+    ],
+    next: "avid-motion",
+  },
+  {
+    slug: "avid-motion",
+    track: "motion",
+    headline: "Avid Motion: an ident and sting for my motion studio",
+    index: "04",
+    title: "Avid Motion",
+    display: "Avid",
+    displayAccent: "Motion",
+    kind: "Motion · Brand ident",
+    tone: "ink",
+    discipline: "Motion & Brand Design",
+    year: "2026",
+    client: "Avid Motion (own studio)",
+    industry: "Creative studio",
+    role: "Brand identity, motion design",
+    platform: "Reels, end cards, social",
+    scope: "Ident, end-card sting, brand reel",
+    tagline:
+      "The identity and motion system for Avid Motion, the name my motion work goes out under: a lime mark, a drawn globe and a sting that closes every film.",
+    summary:
+      "Avid Motion is the name my motion work goes out under. It needed an ident that works in a three-second end card and a brand reel that shows the range: interface animation, data, kinetic type. The globe sting closes every film on this page.",
+    challenge:
+      "How do you sign off a film in three seconds without stealing attention from the film itself?",
+    cover: "/assets/motion/avid-motion-cover.webp",
+    thumb: "/assets/thumbs/avid-motion.webp",
+    process: [
+      {
+        label: "Two marks, two jobs",
+        text: "The lime AVID circle introduces the studio; the red line-drawn globe signs off at the end of client films, small and quiet.",
+      },
+      {
+        label: "Draw it on",
+        text: "The globe is drawn stroke by stroke and the name types in beneath it, so the sting reads as handmade in under four seconds.",
+      },
+      {
+        label: "Show range, briefly",
+        text: "The ten-second reel moves through a fintech card, a bar chart and kinetic type, one idea per second.",
+      },
+    ],
+    chapters: [
+      {
+        eyebrow: "Brand reel · 1:1",
+        title: "Ten seconds of range",
+        body:
+          "The reel opens on the mark, then moves through the kinds of work the studio does: a balance card filling up, a weekly chart with one highlighted bar, scrolling kinetic type. It closes on the full lockup.",
+        video: {
+          src: "/assets/motion/avid-reel.mp4",
+          poster: "/assets/motion/avid-reel.webp",
+          width: 1080,
+          height: 1080,
+          controls: true,
+        },
+        alt: "Avid Motion brand reel: the AVID mark, a balance card, a bar chart and kinetic type",
+        note: "Interface, data and type, one idea per second.",
+      },
+      {
+        eyebrow: "Ident · 16:9",
+        title: "A globe drawn in one breath",
+        body:
+          "The ring is drawn on, the globe's lines follow, and the studio name orbits it. It's built to loop for a profile or a holding screen.",
+        video: {
+          src: "/assets/motion/avid-ring.mp4",
+          poster: "/assets/motion/avid-ring.webp",
+          width: 1280,
+          height: 720,
+        },
+        alt: "Avid Motion ident: a red globe drawn on with the studio name orbiting it",
+        note: "Loops cleanly for profiles and holding screens.",
+      },
+      {
+        eyebrow: "Sting · 16:9",
+        title: "The end card on every film",
+        body:
+          "A three-and-a-half-second version that draws the globe and types AVID beneath it. It's the last frame of the Pocketa and Harbour Court films.",
+        video: {
+          src: "/assets/motion/avid-sting.mp4",
+          poster: "/assets/motion/avid-sting.webp",
+          width: 1280,
+          height: 720,
+        },
+        alt: "Avid Motion sting: the globe drawn on and AVID typed beneath",
+        note: "Short enough to sign off without taking over.",
+      },
+    ],
+    next: "credentia-launch",
+  },
 ];
 
 // Work that exists but is not a case study yet. Rendered as a card that never
 // links anywhere: the hover states the status instead of promising a page.
-export const upcoming = [
-  {
-    slug: "motion-01",
-    track: "motion",
-    mark: "signature",
-    index: "01",
-    title: "Motion case study",
-    display: "Motion",
-    displayAccent: "Study",
-    kind: "Motion · Case study",
-    year: "2026",
-    status: "In production",
-    note: "The first motion case study is in production. It lands here, process and all, when it's ready.",
-    blurb:
-      "Each motion piece arrives as a full case study: the brief, the storyboard, the tools and the thinking behind every frame.",
-  },
-];
+export const upcoming = [];
 
-// Chef4me Web is the user-facing web app: its own project, distinct from the
-// chef dashboard and the mobile user app.
+// Chef4me Web covers both sides of the web marketplace: the customer web app
+// and the chef dashboard. The mobile user app is its own case study.
 export const projects = catalogue;
 
 const trackOf = (item) => item.track || "product";
