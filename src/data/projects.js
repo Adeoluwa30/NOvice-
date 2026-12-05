@@ -67,7 +67,7 @@ const catalogue = [
         title: "Designing for trust",
         body:
           "Hiring a chef means letting a stranger into your home, or trusting them with your food. So the chef profile works like a storefront: verified reviews, visible ratings, a clear About section and enough of the chef's personality that the choice feels personal rather than random.",
-        images: [
+        figures: [
           { src: img("chef-user", "profile-map"), alt: "Chef4me map view with chefs nearby", layout: "tall" },
           { src: img("chef-user", "profile-chef"), alt: "Chef4me chef profile screen", layout: "tall" },
         ],
@@ -211,6 +211,24 @@ const catalogue = [
         alt: "Chef4me Premium upgrade screen on a marble background",
         note: "Selling an upgrade by showing the outcome, not the feature list.",
       },
+      {
+        eyebrow: "Quotes",
+        title: "Answering a catering request with a menu",
+        body:
+          "When a customer asks for a quote, the chef answers with a menu, not a number in a chat. The Create Menu side sheet opens over the request, keeps the event type, service style and guest count in view, and lets the chef build options course by course with the price per guest. The customer gets a menu they can compare; the chef never retypes the brief.",
+        image: img("chef-chef", "create-menu"),
+        alt: "Chef4me Create Menu side sheet over the quotes list, with courses, meal options and price per guest",
+        note: "The request stays in view while the chef builds the answer.",
+      },
+      {
+        eyebrow: "Onboarding",
+        title: "A Prep Room for new chefs",
+        body:
+          "A new chef does not know what makes a storefront sell. The Prep Room is a short guided tour plus a library of guides (building a storefront, credentials, a first impression that counts) alongside the Premium and marketplace cards, so learning the product and growing the business sit on the same page.",
+        image: img("chef-chef", "prep-room"),
+        alt: "Chef4me Prep Room with storefront guides and cards for Premium and the marketplace, during a guided tour",
+        note: "Guides and a short tour, next to the work they explain.",
+      },
     ],
     quote:
       "The goal was a management tool that feels approachable, not overwhelming, for someone who would rather be cooking.",
@@ -259,7 +277,7 @@ const catalogue = [
     industry: "Fashion",
     role: "UI/UX Design, Visual Design",
     platform: "Website",
-    scope: "Storefront, checkout & account",
+    scope: "Design system, store, quote calculator & checkout",
     tagline:
       "An online store that moved a fashion brand's sales from WhatsApp chats to its own website, with browsing, ordering and accounts.",
     summary:
@@ -274,59 +292,91 @@ const catalogue = [
         text: "Every order was a WhatsApp conversation, so the design started by mapping what customers already asked and where the conversation stalled.",
       },
       {
-        label: "Build the storefront",
-        text: "Catalogue, product page and account were designed to answer price, fabric, size and delivery without anyone having to reply.",
+        label: "Build the system first",
+        text: "A custom design system (colour scales, Nexa and Poppins, icons, buttons, spacing and grid) came before any page, so every screen after it was assembled, not invented.",
       },
       {
-        label: "Remove the surprises",
-        text: "Shipping, payment and totals moved in front of the confirmation, where they can still change a decision.",
+        label: "Answer before they ask",
+        text: "Minimum orders, live quotes and named checkout steps put the answers to the usual WhatsApp questions on the screen, where they can still change a decision.",
       },
     ],
     chapters: [
       {
-        eyebrow: "Shift",
-        title: "From DMs to a storefront",
+        eyebrow: "Foundation",
+        title: "A design system before a single page",
         body:
-          "Every WhatsApp order was a conversation someone had to have. The store keeps that warmth but removes the back-and-forth: browse by category, see the product clearly, know the price, move on.",
-        image: img("brandit", "store"),
-        alt: "Brandit store category browsing screen over a retail interior",
-        note: "A catalogue to explore, not a list to scroll past.",
+          "Brandit had a logo and a red, and not much else. Before any page, I built the system the store would run on: a red scale from 50 to 900 with black and white ramps beside it, Nexa for display and Poppins for reading, plus iconography, buttons, spacing, grid and effects. Every screen after this one was assembled from those parts, which is why the store, the hub and the help centre feel like one brand.",
+        figures: [
+          { src: img("brandit", "colours"), alt: "Brandit colour system: red, black and white scales from 50 to 900" },
+          { src: img("brandit", "type"), alt: "Brandit typography: Nexa for headings, Poppins for body text, with the full type scale" },
+        ],
+        note: "Colour and type, the first two pages of the style guide.",
       },
       {
-        eyebrow: "Product",
-        title: "Product pages that answer questions",
+        eyebrow: "Store",
+        title: "Apparel you can read at a glance",
         body:
-          "The design builds on Brandit's visual identity and pushes it forward: soft curves, confident colour and a calm layout. Product photos lead, and size, fabric and price sit exactly where shoppers look for them.",
-        image: img("brandit", "product"),
-        alt: "Brandit product detail page with hoodie imagery",
-        note: "Answers the question before it becomes a DM.",
+          "Brandit makes custom merch, so customers arrive with a garment in mind, not a SKU. The apparel page shows every blank as a cut-out on a black circle, from hoodies to caps, and puts the minimum order quantity for each one right underneath. The most common WhatsApp question, how many do I have to order, is answered before anyone asks it.",
+        image: img("brandit", "apparel"),
+        alt: "Brandit apparel page with garment cut-outs and a minimum order quantity table",
+        note: "Every garment, and its minimum order, on one screen.",
       },
       {
-        eyebrow: "Retention",
-        title: "An account that feels personal",
+        eyebrow: "Pricing",
+        title: "A quote calculator instead of a conversation",
         body:
-          "For returning customers, the account is a small hub: order history, saved favourites and a clear way back into the store. Sensible defaults and helpful prompts make it work for first-time shoppers and regulars alike.",
-        image: img("brandit", "account"),
-        alt: "Brandit account profile and order history screen",
-        note: "A return visit should feel shorter than the first.",
+          "On WhatsApp, a price took a back-and-forth about garment, size, print and quantity. The quote calculator turns those questions into fields: pick the garment, set the details and the total updates as you go. Customers can upload their artwork in the same place, so a quote and a design brief arrive together.",
+        image: img("brandit", "quote"),
+        alt: "Brandit production quote calculator with garment picker, order form and design upload",
+        note: "Garment, details and artwork in one form, with the price live.",
       },
       {
-        eyebrow: "Conversion",
-        title: "Checkout without doubt",
+        eyebrow: "Checkout",
+        title: "A custom order in four named steps",
         body:
-          "A single-page checkout with an order summary that stays in view, shipping costs shown upfront and familiar payment options. Nothing new appears between the cart and the confirmation.",
-        image: img("brandit", "checkout"),
-        alt: "Brandit checkout with order summary and payment methods",
-        note: "No surprises between cart and confirmation.",
+          "A custom order has more moving parts than a normal cart: the garment, the design, the delivery details and payment. The order flow names all four up front (product selection, design upload, order details, checkout), shows a live preview of the selected item and keeps the running total in view, so nothing changes between choosing and paying.",
+        image: img("brandit", "order"),
+        alt: "Brandit custom order screen with a four-step progress bar, item preview and running total",
+        note: "Four steps, a live preview and a total that never surprises.",
       },
       {
-        eyebrow: "System",
-        title: "One brand, everywhere",
+        eyebrow: "Content",
+        title: "Brandit Hub: a reason to come back",
         body:
-          "The same visual language carries from desktop to mobile, through launch campaigns, FAQs, quick actions and the reseller programme.",
-        image: img("brandit", "mobile"),
-        alt: "A fan of Brandit mobile screens",
-        note: "One identity, translated across every touchpoint.",
+          "A merch store only gets visited when someone needs merch. Brandit Hub gives people a reason to return between orders: guides on mood boards, colour and starting a clothing line, with search, categories and tags. Articles share the store's typography and rounded image shapes, so reading feels like part of the brand rather than a bolted-on blog.",
+        figures: [
+          { src: img("brandit", "blog-index"), alt: "Brandit Hub blog index with a hero, search and featured posts" },
+          { src: img("brandit", "post"), alt: "An opened Brandit Hub article about choosing a colour palette for a clothing line" },
+        ],
+        note: "The hub index and an opened article.",
+      },
+      {
+        eyebrow: "Support",
+        title: "An Assist Centre built from the brand's own shapes",
+        body:
+          "Support pages are usually where a brand gives up. The Assist Centre uses the same arched and circular image shapes as the store to route people to the four things they come for: launching a clothing line, FAQs, quick actions to reach the team, and education and training.",
+        image: img("brandit", "assist"),
+        alt: "Brandit Help and Assist Centre with four arched cards for launchpad, FAQs, quick actions and training",
+        note: "Four routes, in the store's own visual language.",
+      },
+      {
+        eyebrow: "Account",
+        title: "Favourites that hold their place",
+        body:
+          "Returning customers save garments and articles as they browse. The account keeps both together, with stock status on each item and a single tap to add it to an order, so a second visit starts where the first one stopped.",
+        image: img("brandit", "profile"),
+        alt: "Brandit favourites page with saved hoodies and saved blog posts",
+        note: "Saved garments and saved reading, side by side.",
+      },
+      {
+        eyebrow: "Details",
+        title: "Even the 404 is on brand",
+        body:
+          "A broken link is still a brand moment. The 404 turns the zero into Brandit's red mark and offers one clear way back, so getting lost never feels like the site is broken.",
+        image: img("brandit", "404"),
+        alt: "Brandit 404 page with the zero drawn as the brand's red mark",
+        note: "One clear way back, in the brand's own type.",
+        compact: true,
       },
     ],
     quote:
@@ -376,7 +426,7 @@ const catalogue = [
     industry: "Food & Hospitality",
     role: "UI/UX Design",
     platform: "Web App",
-    scope: "Discovery & chef profiles",
+    scope: "Discovery, profiles, chat & account",
     tagline:
       "A web version of Chef4me that anyone can use without signing up: find a chef, customise an order and check out.",
     summary:
@@ -431,7 +481,38 @@ const catalogue = [
         eyebrow: "Continuity",
         title: "Chat that keeps the thread",
         body:
-          "Order a meal, hire a chef or request a quote: the built-in chat keeps every request and detail in one thread, so nothing gets lost between the first message and the final confirmation.",
+          "Order a meal, hire a chef or request a quote: the built-in chat keeps every request and detail in one thread, filtered by hires, quotes and orders, so nothing gets lost between the first message and the final confirmation.",
+        image: img("chef-web", "chat"),
+        alt: "Chef4me web chat with conversations filtered by hire, quote and order",
+        note: "Each conversation is tagged with the request it belongs to.",
+      },
+      {
+        eyebrow: "Follow-through",
+        title: "Reviews that remember the order",
+        body:
+          "A review is easiest to write when you are reminded what you had. Reviews list every completed meal order, hire and quote with the dish, date and chef attached, so leaving feedback is one button rather than a search through past orders.",
+        image: img("chef-web", "reviews"),
+        alt: "Chef4me web reviews page listing a meal order, a wedding hire and a quote, each with an Add a Review button",
+        note: "Every finished job, ready to review.",
+      },
+      {
+        eyebrow: "Account",
+        title: "A dietary profile, so the chef doesn't have to ask",
+        body:
+          "Preferences, allergies and dietary restrictions live on the customer's profile and travel with every order and quote. A chef sees them before cooking, and the customer never repeats them in chat.",
+        image: img("chef-web", "account"),
+        alt: "Chef4me web profile with contact details and a dietary profile for preferences, allergies and restrictions",
+        note: "Said once, carried into every order.",
+      },
+      {
+        eyebrow: "States",
+        title: "Empty states that point somewhere",
+        body:
+          "A new account has no orders, no quotes and no reviews. Each empty screen gets its own illustration and one action (place an order, request a quote), so the first visit leads somewhere instead of ending on a blank page.",
+        image: img("chef-web", "quotes-empty"),
+        alt: "Chef4me web quotes page empty state with an illustration and a Request a Quote button",
+        note: "Nothing here yet, and the next step to change that.",
+        compact: true,
       },
     ],
     quote:
@@ -481,11 +562,11 @@ const catalogue = [
     industry: "Legal",
     role: "UI/UX Design",
     platform: "Web App",
-    scope: "Case tracking, tasks & reporting",
+    scope: "Cases, stages, evidence, tasks & reports",
     tagline:
       "A legal case management platform that keeps Nigerian lawyers, documents and deadlines in sync with the judicial process.",
     summary:
-      "In Nigeria's legal industry, many lawyers still manage cases, documents and communication across WhatsApp threads, email and handwritten notes. That means poor collaboration, missed deadlines and knowledge that leaves when a person does. Bubble is a concept legal-tech product that brings civil and criminal case handling into one system lawyers can trust.",
+      "In Nigeria's legal industry, many lawyers still manage cases, documents and communication across WhatsApp threads, email and handwritten notes. That means poor collaboration, missed deadlines and knowledge that leaves when a person does. Bubble is a case-management web app that brings civil and criminal matters into one system lawyers can trust. It was one of my first big products: I adopted Google's Material You as the foundation so I could spend my time on the legal workflow instead of reinventing buttons.",
     challenge:
       "Lawyers work in teams, but their tools don't. Visibility, ownership and deadlines all live in different places.",
     cover: "/assets/thumbs/bubble.webp",
@@ -496,8 +577,8 @@ const catalogue = [
         text: "Cases, documents and deadlines were traced through the threads and notes lawyers already use, before any screen was drawn.",
       },
       {
-        label: "Model the matter",
-        text: "Roles, access and case stages were designed first, because permissions decide what an interface may show.",
+        label: "Start from Material You",
+        text: "Material You gave me tested components, tonal colour and states to build on. I tuned it into a calm blue legal palette and spent the effort on the workflow instead.",
       },
       {
         label: "Make the deadline visible",
@@ -506,44 +587,57 @@ const catalogue = [
     ],
     chapters: [
       {
-        eyebrow: "Structure",
-        title: "One case, one source of truth",
+        eyebrow: "Home",
+        title: "What needs me today?",
         body:
-          "Every matter is tracked from intake to final judgment (filing, hearing, ruling), with documents, notes and people attached to the stage they belong to. Nothing lives in a side conversation or in someone's memory, and only the people who need a case can see it.",
-        image: "/assets/bubble/screen.webp",
-        alt: "Bubble case dashboard on a desktop monitor, listing civil and criminal matters",
-        note: "Case stages mirror the real judicial process, not a generic kanban board.",
+          "A lawyer opens Bubble on a busy morning with one question. Home answers it with three cards: cases by status (active, pending, closed, dismissed), tasks by status, and the next court event with its date, time and courtroom. Below, a pinned case shows its progress, and a single table switches between Cases and Tasks so the day's work is one click from the overview.",
+        figures: [
+          { src: "/assets/bubble/home-cases.webp", alt: "Bubble home with case, task and upcoming event cards above a table of cases with their stage and adjournment date" },
+          { src: "/assets/bubble/dash-tasks.webp", alt: "Bubble home switched to the tasks table, each task linked to its case and deadline" },
+        ],
+        note: "The same home, switched between Cases and Tasks.",
       },
       {
-        eyebrow: "Collaboration",
-        title: "Shared work, controlled access",
+        eyebrow: "Stages",
+        title: "Cases that follow the judicial process",
         body:
-          "Lawyers work in teams, but their tools rarely show who is doing what. Bubble lets colleagues co-manage a matter, assign responsibilities and restrict access in one secure place, so a junior can prepare without seeing everything and a lead can review without chasing files.",
-        image: "/assets/bubble/team.webp",
-        alt: "Bubble clients view with portraits of everyone attached to a matter",
-        note: "Roles and access are designed around how a chambers actually divides work.",
+          "A matter is not a kanban card. Every case moves through numbered stages that mirror the court process, from pleadings to judgment. Inside a stage, each step carries its own countdown (21 days left, 42 days left), its start and end dates, and actions to mark it complete, skip, attach files or pause the timer. The case's documents sit beside the stage they belong to.",
+        image: "/assets/bubble/stages.webp",
+        alt: "Bubble case stage view for pleadings, with countdowns, step actions and the case documents alongside",
+        note: "Stages, deadlines and documents in one view of the case.",
+      },
+      {
+        eyebrow: "Intake",
+        title: "A new case folder in three steps",
+        body:
+          "Opening a matter used to mean a new WhatsApp group and a folder on someone's laptop. In Bubble it is a guided three-step flow: case details, documents and files, then review. The first question, civil or criminal, decides which fields follow, so nobody fills in what doesn't apply.",
+        image: "/assets/bubble/new-case.webp",
+        alt: "Bubble new case folder dialog, step one of three, asking whether the case is civil or criminal",
+        note: "Case type first, so the rest of the form fits the matter.",
+      },
+      {
+        eyebrow: "Evidence",
+        title: "An evidence box, not a shared drive",
+        body:
+          "Evidence is the part of a case that most often gets lost. Each case has its own Evidence Box: drop files in, sort them into folders such as financial documents and witness statements, and see who added each file and when. Section-level locks on the case overview stop anyone from editing settled details by accident.",
+        figures: [
+          { src: "/assets/bubble/evidence.webp", alt: "Bubble Evidence Box with a drop zone, folders and file cards showing size, date and sender" },
+          { src: "/assets/bubble/edit-case.webp", alt: "Bubble edit case overview dialog with a locked section and editable case fields" },
+        ],
+        note: "Evidence by folder, and case details that lock once settled.",
       },
       {
         eyebrow: "Reporting",
         title: "Progress you can read",
         body:
-          "Each case has a live report: what has happened, what is pending and where the delays are. A central reports view then compares matters side by side, so problems show up early instead of when a client asks.",
-        image: "/assets/bubble/reports.webp",
-        alt: "Bubble reports view on a laptop, charting the progress of cases by status and type",
-        note: "Case-level detail rolls up into a firm-wide view.",
-      },
-      {
-        eyebrow: "Rhythm",
-        title: "Deadlines, tied to the case",
-        body:
-          "Tasks sit at the core: deadlines, priorities and next actions tied to a case stage and to a calendar that follows court schedules. The home view answers the one question that matters on a busy morning: what needs me today?",
-        image: "/assets/bubble/deadlines.webp",
-        alt: "Bubble court calendar with hearings mapped across the month",
-        note: "Tasks are never detached from the matter they belong to.",
+          "Each case has a live report, and the Reports view compares matters side by side: progress bars by case and status, and a breakdown by case type (contract disputes, torts, divorce, equitable claims, personal injury, property). Problems show up early instead of when a client asks.",
+        image: "/assets/bubble/reports-v2.webp",
+        alt: "Bubble reports with progress bars for each case and charts by case type",
+        note: "Case-level detail, rolled up into a firm-wide view.",
       },
     ],
     quote:
-      "From intake to final judgment, Bubble is a single source of truth: everything logged, structured and shared only with the people who need it.",
+      "Bubble was one of my first big products. Starting from Material You taught me that a good system frees you to spend your time on the problem, not the buttons.",
     outcomes: [
       {
         label: "Centralised",
@@ -621,6 +715,15 @@ const catalogue = [
     ],
     chapters: [
       {
+        eyebrow: "Assessment",
+        title: "A free assessment that feels like progress",
+        body:
+          "Most people meet SecureComply through the free assessment, so it had to earn their trust before asking for a sign-up. One question at a time, with the domain and requirement it comes from, keyboard shortcuts for each answer, and room to explain in your own words. A ring on the left fills as you go, and every domain shows how much is left, so 30 questions read as a short path, not a test.",
+        image: img("securecomply", "assessment"),
+        alt: "SecureComply free assessment asking about an information security policy, with progress by domain",
+        note: "One question, its source, and how far you have come.",
+      },
+      {
         eyebrow: "Onboarding",
         title: "Show what people have done, not what they owe",
         body:
@@ -628,6 +731,15 @@ const catalogue = [
         image: img("securecomply", "onboarding"),
         alt: "SecureComply onboarding asking about the organisation, with answers already filled in",
         note: "Facts from the company lookup arrive filled in, ready to confirm rather than type.",
+      },
+      {
+        eyebrow: "Smart Match",
+        title: "Drop in what you already have",
+        body:
+          "Every team arrives with policies, certificates and registers already written. Smart Match lets them drop those files in during onboarding: SecureComply reads each one, matches it to the controls it covers, and fills in answers and evidence for review. Nothing is final until a person accepts it, and the step says so on screen, so automation reads as help, not as a black box.",
+        image: img("securecomply", "smart-match"),
+        alt: "SecureComply Smart Match onboarding step with a file drop zone and three short explanations",
+        note: "Write once, count everywhere, starting from day one.",
       },
       {
         eyebrow: "Home",
@@ -671,6 +783,15 @@ const catalogue = [
           },
         },
         note: "The grouped list, and the ranked plan that replaced it.",
+      },
+      {
+        eyebrow: "Queue",
+        title: "One queue for everything that needs a person",
+        body:
+          "Evidence requests, suggested matches, approvals and audit actions used to live in four places. The Queue brings them into one list with four numbers on top (open, in progress, mine, overdue), grouped by when they are due, and every row ends in the one action it needs: fix, upload, review.",
+        image: img("securecomply", "queue"),
+        alt: "SecureComply queue with open, in progress, mine and overdue counts and tasks grouped by due date",
+        note: "Every row ends in its next action.",
       },
       {
         eyebrow: "Mobile",

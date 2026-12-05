@@ -22,25 +22,25 @@ export const site = {
 
 export const credentia = {
   name: "Credentia",
-  role: "Co-founder & Product Designer",
+  role: "Co-founder",
   href: "https://www.credentia.site/",
   blurb:
-    "A free public document directory that helps Lagos residents navigate the paperwork behind major life events: 15 life categories, 79 checklists, and a correction flow that keeps every answer current.",
+    "A free public document directory that helps Nigerians navigate the paperwork behind major life events: 15 life categories, 79 checklists, and a correction flow that keeps every answer current.",
   // The numbers shown large on the home page card.
   facts: [
     { value: "15", label: "Life categories" },
     { value: "79", label: "Checklists" },
-    { value: "Free", label: "For every Lagos resident" },
+    { value: "Free", label: "For every Nigerian" },
   ],
 };
 
 // The three hero marquee lines, top to bottom. The middle one is outlined.
 export const roles = ["Product Designer", "Motion Designer", "Product & Motion Designer"];
 
-// Shown as 3+ years. He started designing in 2022; update the copy and the
+// Shown as 4+ years. He started designing in 2022; update the copy and the
 // notes here when the count changes.
 export const stats = [
-  { value: "3+", label: "Years designing", note: "Since 2022" },
+  { value: "4+", label: "Years designing", note: "Since 2022" },
   { value: "10+", label: "Products & platforms", note: "Apps, sites, dashboards" },
   { value: "5", label: "Industries", note: "Food, fashion, law, cyber, services" },
   { value: "1,570+", label: "Screens in one product", note: "SecureComply" },
@@ -142,11 +142,11 @@ export const experience = [
     period: "2026 - now",
     role: "UI/UX Designer",
     company: "Vernovi Cyber",
-    note: "Designed the Africa, UAE and Europe sites and the pages for Threat Analyzer, Secure Comply and Secure Assure. Led SecureComply's dashboard: 800+ screens across owner, admin and member roles, delivered in under a month with an AI-assisted workflow.",
+    note: "Designed the Africa, UAE and Europe sites and the pages for Threat Analyzer, Secure Comply and Secure Assure. Led SecureComply's dashboard: 1,570+ screens across owner, admin and member roles, delivered in under a month with an AI-assisted workflow.",
   },
   {
     period: "2026 - now",
-    role: "Co-founder & Product Designer",
+    role: "Co-founder",
     company: "Credentia",
     note: "Co-founded a free public document directory spanning 15 life categories and 79 checklists, covering brand, product requirements and UX.",
   },

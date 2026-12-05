@@ -354,7 +354,7 @@ ul {
 }
 
 .top__brand svg {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .top__links {
@@ -643,9 +643,11 @@ ul {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 20%;
-  border-radius: var(--radius);
-  background: var(--plate);
+  background: var(--bg);
   filter: grayscale(1) contrast(1.04);
+  /* Soft edges: the photo dissolves into the white page instead of sitting in a box. */
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 42%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 78% at 50% 42%, #000 52%, transparent 100%);
 }
 
 .hero__portrait figcaption {
@@ -916,14 +918,14 @@ ul {
   }
 }
 
-/* Credentia: the one dark card on the site, for the thing being built now. */
+/* Credentia: the one purple card on the site, for the thing being built now. */
 .feature {
   display: grid;
   gap: clamp(28px, 4vw, 48px);
   padding: clamp(28px, 5vw, 64px);
   border-radius: 28px;
-  background: #111;
-  color: #f5f5f3;
+  background: linear-gradient(150deg, #5b2bd6 0%, #3a1a8f 100%);
+  color: #f7f4ff;
 }
 
 .feature__top {
@@ -931,7 +933,7 @@ ul {
   justify-content: space-between;
   gap: 16px;
   font-size: 14px;
-  color: #b8b8b4;
+  color: #cfc3f5;
 }
 
 .feature__live {
@@ -949,7 +951,7 @@ ul {
 
 .feature__role {
   margin-top: 14px;
-  color: #b8b8b4;
+  color: #cfc3f5;
 }
 
 .feature__body {
@@ -958,18 +960,18 @@ ul {
   gap: clamp(24px, 5vw, 72px);
   align-items: end;
   padding-top: clamp(24px, 3vw, 36px);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .feature__blurb {
   max-width: 46ch;
   margin-bottom: 24px;
-  color: #d6d6d2;
+  color: #e6defc;
 }
 
 .feature .btn {
   background: #fff;
-  color: #111;
+  color: #3a1a8f;
   border-color: #fff;
 }
 
@@ -989,7 +991,7 @@ ul {
   flex-direction: column-reverse;
   gap: 8px;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .feature__facts dd {
@@ -1001,7 +1003,7 @@ ul {
 
 .feature__facts dt {
   font-size: 13px;
-  color: #b8b8b4;
+  color: #cfc3f5;
 }
 
 @media (max-width: 860px) {

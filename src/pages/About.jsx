@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import Closing from "../components/Closing";
-import { biography, experience, principles, site, stats, strengths, tools } from "../site";
+import { experience, site, stats, strengths, tools } from "../site";
 import { pageMeta } from "../data/meta";
 import { aboutSchema } from "../data/schema";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -18,12 +18,9 @@ export default function About() {
           <p className="crumb">{`About · ${site.location}`}</p>
           <h1 className="h1 h1--xl">Avid product &amp; motion designer.</h1>
           <p className="lede">
-            I design the whole product: the research and the flows, the interface, the system
-            underneath it, the brand that sits on top and the motion that brings it to life.
+            Research, flows, interface, design system, brand and motion: I design the whole
+            product.
           </p>
-          <div className="prose">
-            <p>{biography}</p>
-          </div>
 
           <dl className="facts">
             <div>
@@ -36,19 +33,7 @@ export default function About() {
             </div>
             <div>
               <dt>Designing since</dt>
-              <dd>2022, 3+ years and counting</dd>
-            </div>
-            <div>
-              <dt>Works</dt>
-              <dd>Remote or on-site, worldwide (WAT, UTC+1)</dd>
-            </div>
-            <div>
-              <dt>Industries</dt>
-              <dd>Food, fashion, law, cybersecurity, services</dd>
-            </div>
-            <div>
-              <dt>Toolkit</dt>
-              <dd>{tools.map((tool) => tool.name).join(", ")}</dd>
+              <dd>2022, 4+ years and counting</dd>
             </div>
           </dl>
         </div>
@@ -100,7 +85,7 @@ export default function About() {
           <div className="section__head">
             <div>
               <p className="kicker">Journey</p>
-              <h2 className="h2">Five roles, 3+ years</h2>
+              <h2 className="h2">Five roles, 4+ years</h2>
             </div>
             <Link to="/work" className="link">
               See the work
@@ -134,22 +119,6 @@ export default function About() {
                 <span className="card__n">{tool.kind}</span>
                 <h3>{tool.name}</h3>
                 <p>{tool.note}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--tight">
-        <div className="wrap">
-          <p className="kicker">How I work</p>
-          <h2 className="h2">Three principles</h2>
-          <div className="grid-3">
-            {principles.map((item) => (
-              <Reveal className="card" key={item.title}>
-                <span className="card__n">{item.index}</span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
               </Reveal>
             ))}
           </div>

@@ -343,6 +343,16 @@ function chapterMedia(chapter) {
   if (chapter.video) {
     return [{ type: "video", video: chapter.video, label: chapter.alt || chapter.title, note: chapter.note }];
   }
+  if (chapter.figures) {
+    // Wide screens that need full width: one figure each, the note on the last.
+    return chapter.figures.map((figure, i) => ({
+      type: "figure",
+      src: figure.src,
+      alt: figure.alt,
+      note: i === chapter.figures.length - 1 ? chapter.note : undefined,
+      tight: true,
+    }));
+  }
   if (chapter.images) {
     return [{ type: "duo", items: chapter.images, note: chapter.note }];
   }
@@ -362,7 +372,7 @@ function chapterMedia(chapter) {
   return chapter.note ? [{ type: "note", text: chapter.note }] : [];
 }
 
-const counted = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven"];
+const counted = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 // The study as the case-study page reads it.
 export function storyFor(project) {

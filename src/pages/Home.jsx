@@ -24,7 +24,7 @@ export default function Home() {
             I design digital products, and the motion that brings them to life.
           </h1>
           <p className="lede">
-            {`${site.name}, ${site.headline.toLowerCase()}. Three-plus years and more than ten products, from a legal case-management platform to a 1,570-screen compliance workspace.`}
+            {`${site.name}, ${site.headline.toLowerCase()}. Four-plus years and more than ten products, from a legal case-management platform to a 1,570-screen compliance workspace.`}
           </p>
           <div className="btns">
             <Link to="/work" className="btn">
