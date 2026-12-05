@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { scrollToY } from "../hooks/useLenis";
 
 /**
- * The site's own scrollbar. The browser's bar is hidden in main.css; this one
+ * The site's own scrollbar. The browser's bar is hidden in site.css; this one
  * is a slim track on the right edge with a thumb sized to the page, which
  * shows while the page scrolls or when the pointer comes near the edge, then
  * fades away. The thumb can be dragged and the track clicked, like a normal

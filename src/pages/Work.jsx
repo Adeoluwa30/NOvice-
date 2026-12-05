@@ -1,69 +1,182 @@
-import { useEffect, useRef } from "react";
+import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Reveal from "../components/Reveal";
-import CTA from "../components/CTA";
-import SlideText from "../components/SlideText";
-import ProductDesign from "./work/ProductDesign";
-import GraphicsWall from "./work/GraphicsWall";
-import MotionWork from "./work/MotionWork";
+import Closing from "../components/Closing";
+import Lightbox from "../components/Lightbox";
+import { SoonCard, WorkCard } from "../components/WorkCard";
 import { projectsIn, upcomingIn } from "../data/projects";
-import { graphics } from "../data/graphics";
+import { behanceGallery, graphicPractice, graphics } from "../data/graphics";
 import { WORK_TABS, workTabFor } from "../data/work";
 import { pageMeta } from "../data/meta";
 import { graphicsSchema, motionSchema, workSchema } from "../data/schema";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { scrollToY } from "../hooks/useLenis";
+
+function ProductTab() {
+  return (
+    <div className="cards">
+      {projectsIn("product").map((project, i) => (
+        <WorkCard project={project} eager={i < 2} key={project.slug} />
+      ))}
+    </div>
+  );
+}
+
+function GraphicsTab() {
+  const [campaign, setCampaign] = useState("All");
+  const [open, setOpen] = useState(null);
+
+  const campaigns = useMemo(() => {
+    const counts = new Map();
+    graphics.forEach((piece) => counts.set(piece.campaign, (counts.get(piece.campaign) || 0) + 1));
+    return [{ name: "All", count: graphics.length }, ...Array.from(counts, ([name, count]) => ({ name, count }))];
+  }, []);
+
+  const shown = campaign === "All" ? graphics : graphics.filter((piece) => piece.campaign === campaign);
+
+  return (
+    <>
+      <div className="filters" role="group" aria-label="Filter by campaign">
+        {campaigns.map((item) => (
+          <button
+            key={item.name}
+            type="button"
+            className="filter"
+            aria-pressed={campaign === item.name}
+            onClick={() => setCampaign(item.name)}
+          >
+            {item.name}
+            <span className="filter__count">{item.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="masonry">
+        {shown.map((piece, i) => (
+          <div className="masonry__item" key={piece.title}>
+            <button type="button" className="masonry__button" onClick={() => setOpen(piece)}>
+              <span className="masonry__media">
+                <img
+                  src={piece.small}
+                  srcSet={`${piece.small} 760w, ${piece.src} 1500w`}
+                  sizes="(max-width: 640px) 100vw, 360px"
+                  width={piece.width}
+                  height={piece.height}
+                  alt={piece.alt}
+                  loading={i < 3 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              </span>
+              <span className="masonry__caption">
+                <span>{piece.title}</span>
+                <span>{piece.client}</span>
+              </span>
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid-2" style={{ marginTop: 56 }}>
+        <div className="card">
+          <h3>Commissions</h3>
+          <p>
+            Flyers and posters, the identity an event runs on, and the social run before and after.
+            Send the date, the audience and what has to be on it, and I&apos;ll come back with a
+            scope and a price.
+          </p>
+          <ul className="card__tags">
+            {graphicPractice.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <div className="btns" style={{ marginTop: 20 }}>
+            <Link to="/contact?topic=graphics" className="btn">
+              Start a brief
+            </Link>
+          </div>
+        </div>
+        <div className="card">
+          <h3>The full archive</h3>
+          <p>
+            Every piece, including the ones not shown here, lives on Behance with the campaigns
+            they belong to.
+          </p>
+          <div className="btns" style={{ marginTop: 20 }}>
+            <a className="btn btn--ghost" href={behanceGallery} target="_blank" rel="noreferrer">
+              Open Behance
+              <span className="btn__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {open && (
+        <Lightbox
+          title={open.title}
+          kind={`${open.category} · ${open.client}`}
+          note={open.note}
+          onClose={() => setOpen(null)}
+        >
+          <img src={open.src} alt={open.alt} width={open.width} height={open.height} />
+        </Lightbox>
+      )}
+    </>
+  );
+}
+
+function MotionTab() {
+  const studies = projectsIn("motion");
+  const soon = upcomingIn("motion");
+
+  return (
+    <div className="cards">
+      {studies.map((project) => (
+        <WorkCard project={project} key={project.slug} />
+      ))}
+      {soon.map((item) => (
+        <SoonCard item={item} key={item.slug} />
+      ))}
+      {studies.length + soon.length < 2 && (
+        <Reveal className="card motion-note">
+          <p className="kicker">How these are told</p>
+          <h3>Every motion piece here is a case study, not just a clip.</h3>
+          <p>
+            The brief and the story it had to tell, the storyboard and the first rough cuts, the
+            tools it was made in and the decisions behind the timing of every frame.
+          </p>
+        </Reveal>
+      )}
+    </div>
+  );
+}
 
 const pad = (value) => String(value).padStart(2, "0");
-const motionCount = projectsIn("motion").length;
 
-// Each tab keeps the head its section had as a page of its own: the Graphics
-// tab reads exactly as the old Graphics page did.
 const tabs = {
   product: {
     meta: pageMeta.work,
     schema: () => workSchema(pageMeta.work),
-    count: pad(projectsIn("product").length + upcomingIn("product").length),
-    label: "(Projects)",
-    aside: "2022 to 2026",
-    title: (
-      <>
-        Selected <span className="serif">projects</span>
-      </>
-    ),
-    lede:
-      "Six case studies, six different problems. Each one designed from the inside out: the research, the flows, the interface and the small details that make it feel finished.",
-    Content: ProductDesign,
+    count: pad(projectsIn("product").length),
+    title: "Selected work",
+    lede: "Six case studies, six different problems, each designed end to end: the research, the flows, the interface and the details that make it feel finished.",
+    Content: ProductTab,
   },
   graphics: {
     meta: pageMeta.graphics,
     schema: () => graphicsSchema(pageMeta.graphics),
     count: pad(graphics.length),
-    label: "(Graphics)",
-    aside: `${graphics.length} pieces`,
-    title: (
-      <>
-        Graphic <span className="serif">design</span>
-      </>
-    ),
-    lede:
-      "The other half of the practice: campaign art, identity, packaging and print. These are the pieces that give a product a voice before it says a word.",
-    Content: GraphicsWall,
+    title: "Graphic design",
+    lede: "Campaign art, identity, packaging and print: the pieces that give a product a voice before it says a word.",
+    Content: GraphicsTab,
   },
   motion: {
     meta: pageMeta.motion,
     schema: () => motionSchema(pageMeta.motion),
-    count: motionCount ? pad(motionCount) : "Soon",
-    label: "(Motion)",
-    aside: "Case studies",
-    title: (
-      <>
-        Motion <span className="serif">design</span>
-      </>
-    ),
-    lede:
-      "Interfaces that explain themselves and brand moments that land in a few seconds, each told from the first storyboard to the final frame.",
-    Content: MotionWork,
+    count: projectsIn("motion").length ? pad(projectsIn("motion").length) : "Soon",
+    title: "Motion design",
+    lede: "Interfaces that explain themselves and brand moments that land in a few seconds, each told from the first storyboard to the final frame.",
+    Content: MotionTab,
   },
 };
 
@@ -71,69 +184,34 @@ export default function Work() {
   const { pathname } = useLocation();
   const active = (workTabFor(pathname) || WORK_TABS[0]).id;
   const tab = tabs[active];
-
   usePageMeta(tab.meta.title, tab.meta.description, { schema: tab.schema() });
-
-  // A tab switch keeps the visitor's place. If they have scrolled past the
-  // tabs, bring the bar back to the top of the screen so the new tab starts
-  // where they are looking, instead of halfway down its own content.
-  const tabsRef = useRef(null);
-  const first = useRef(true);
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    const bar = tabsRef.current;
-    if (!bar) return;
-    const top = bar.getBoundingClientRect().top;
-    if (top < 0) scrollToY(top + window.scrollY - 96, { immediate: true });
-  }, [active]);
-
   const { Content } = tab;
 
   return (
     <>
-      <header className="page-head page-head--work">
-        <div className="shell">
-          <div className="page-head__top">
-            <p className="eyebrow">{tab.label}</p>
-            <p className="eyebrow">{tab.aside}</p>
-          </div>
-          {/* Keyed by tab, so switching tabs replays the same reveal the page
-              head gets on arrival. */}
-          <Reveal as="h1" className="page-head__title" key={`title-${active}`}>
-            {tab.title}
-          </Reveal>
-          <Reveal as="p" className="page-head__lede" delay={100} key={`lede-${active}`}>
-            {tab.lede}
-          </Reveal>
-
-          <nav className="work-tabs" aria-label="Project types" ref={tabsRef}>
-            {WORK_TABS.map((item) => {
-              const current = item.id === active;
-              return (
-                <Link
-                  key={item.id}
-                  to={item.path}
-                  className={`work-tabs__tab ${current ? "is-active" : ""}`}
-                  aria-current={current ? "page" : undefined}
-                  data-cursor={current ? undefined : "Open"}
-                >
-                  <span className="work-tabs__label">
-                    <SlideText mode="word">{item.label}</SlideText>
-                  </span>
-                  <span className="work-tabs__count">{tabs[item.id].count}</span>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+      <header className="wrap head">
+        <p className="crumb">Projects · 2022 to 2026</p>
+        <h1 className="h1">{tab.title}</h1>
+        <p className="lede">{tab.lede}</p>
+        <nav className="tabs work-tabs" aria-label="Project types">
+          {WORK_TABS.map((item) => (
+            <Link
+              key={item.id}
+              to={item.path}
+              aria-current={item.id === active ? "page" : undefined}
+            >
+              {item.label}
+              <span className="tabs__count">{tabs[item.id].count}</span>
+            </Link>
+          ))}
+        </nav>
       </header>
 
-      <Content />
+      <section className="wrap work-body">
+        <Content />
+      </section>
 
-      <CTA />
+      <Closing />
     </>
   );
 }

@@ -2,9 +2,8 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
-import { ThemeProvider } from "./hooks/useTheme";
 import { pageForPath, preloadForPath } from "./pages/registry";
-import "./styles/main.css";
+import "./styles/site.css";
 
 const container = document.getElementById("root");
 const here = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -22,11 +21,9 @@ window.__ADE_PRERENDERED = matches;
 
 const app = (
   <React.StrictMode>
-    <ThemeProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </ThemeProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </React.StrictMode>
 );
 

@@ -1,3 +1,5 @@
+import { chef4meUserStory } from "./story.js";
+
 const img = (project, name) => `/assets/${project}/${name}.webp`;
 
 // Every case study belongs to a track, which decides the Projects tab it
@@ -22,6 +24,8 @@ const img = (project, name) => `/assets/${project}/${name}.webp`;
 const catalogue = [
   {
     slug: "chef4me-user",
+    // Written section by section: see src/data/story.js.
+    story: chef4meUserStory,
     index: "01",
     title: "Chef4me User",
     display: "Chef4me",
@@ -134,6 +138,7 @@ const catalogue = [
   },
   {
     slug: "chef4me-chef",
+    headline: "Chef4me Chef: running a kitchen business between services",
     index: "02",
     title: "Chef4me Chef",
     display: "Chef4me",
@@ -241,6 +246,7 @@ const catalogue = [
   },
   {
     slug: "brandit",
+    headline: "Brandit: from WhatsApp orders to a store customers can use alone",
     index: "03",
     title: "Brandit",
     display: "Brandit",
@@ -357,6 +363,7 @@ const catalogue = [
   },
   {
     slug: "chef4me-web",
+    headline: "Chef4me Web: finding a chef without downloading an app",
     index: "04",
     title: "Chef4me Web App",
     display: "Chef4me",
@@ -461,6 +468,7 @@ const catalogue = [
   },
   {
     slug: "bubble",
+    headline: "Bubble: one source of truth for a law firm's cases",
     index: "05",
     title: "Bubble",
     display: "Bubble",
@@ -568,6 +576,14 @@ const catalogue = [
   },
   {
     slug: "securecomply",
+    headline: "SecureComply: a compliance workspace that says what to do next",
+    // Headline numbers, all taken from the outcomes and chapters below.
+    stats: [
+      { value: "1,570+", label: "screens across desktop and mobile" },
+      { value: "61k", label: "prototype interactions" },
+      { value: "100%", label: "of staging's features kept" },
+      { value: "4.79:1", label: "main button contrast, up from 2.63:1" },
+    ],
     index: "06",
     title: "SecureComply",
     display: "Secure",

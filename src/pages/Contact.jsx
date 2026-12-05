@@ -1,10 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { AnimatePresence, motion } from "motion/react";
-import Marquee from "../components/Marquee";
 import Reveal from "../components/Reveal";
-import Magnetic from "../components/Magnetic";
-import SlideText from "../components/SlideText";
 import { faqs, site } from "../site";
 import { pageMeta } from "../data/meta";
 import { contactSchema } from "../data/schema";
@@ -51,7 +47,6 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [topic, setTopic] = useState(topics[0]);
   const [message, setMessage] = useState(topics[0].text);
-  const [openFaq, setOpenFaq] = useState(0);
   const [params] = useSearchParams();
 
   // Links from the Graphics and Motion tabs arrive with ?topic= so the composer
@@ -76,8 +71,6 @@ export default function Contact() {
     `Portfolio enquiry: ${topic.label}`
   )}&body=${encodeURIComponent(message.trim())}`;
 
-  const sendHref = whatsappHref || mailHref;
-
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(site.email);
@@ -93,226 +86,139 @@ export default function Contact() {
     setMessage(next.text);
   };
 
+  const channel = whatsappHref ? "WhatsApp" : "Email";
+
   return (
     <>
-      <header className="page-head page-head--contact">
-        <div className="shell">
-          <div className="page-head__top">
-            <p className="eyebrow">(Contact)</p>
-            <p className="eyebrow">
-              <span className="dot" />{` ${site.availability}`}
-            </p>
-          </div>
-          <Reveal as="h1" className="page-head__title">
-            {"Let's build, and "}
-            <br />
-            <span className="serif">create</span> together.
-          </Reveal>
-          <Reveal as="p" className="page-head__lede" delay={100}>
-            Have a product in mind, a problem worth solving, or a role to fill? Tell me about it.
-            I read everything, and I like a good brief.
-          </Reveal>
-
-          <Reveal className="contact-email-row" delay={160}>
-            <a className="contact-email" href={`mailto:${site.email}`} data-cursor="Email">
-              {site.email}
-            </a>
-            <button type="button" className="copy-btn" onClick={copyEmail} data-cursor="Copy">
-              {copied ? "Copied ↗" : "Copy email"}
-            </button>
-          </Reveal>
+      <header className="wrap head">
+        <p className="crumb">
+          <span className="dot" aria-hidden="true" />
+          {`  ${site.availability}`}
+        </p>
+        <h1 className="h1 h1--xl">Let&apos;s build something together.</h1>
+        <p className="lede">
+          Have a product in mind, a problem worth solving, or a role to fill? Tell me about it. I
+          read everything, and I like a good brief.
+        </p>
+        <div className="mail-row">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <button type="button" className="btn btn--ghost" onClick={copyEmail}>
+            {copied ? "Copied" : "Copy email"}
+          </button>
         </div>
       </header>
 
-      <section className="contact-body section">
-        <div className="shell contact-layout">
-          <Reveal className="contact-chat">
-            <div className="contact-chat__head">
-              <p className="eyebrow">(Direct message)</p>
-              <h2 className="contact-chat__title">
-                Start it in
-                <br />
-                <span className="serif">a chat.</span>
-              </h2>
-              <p className="contact-chat__note">
-                Pick a reason, write the first line, and the message opens ready to send. No form,
-                no five-field briefing.
-              </p>
+      <section className="wrap section section--tight contact">
+        <Reveal>
+          <div className="composer" aria-label="Message composer">
+            <div className="composer__head">
+              <img
+                className="composer__avatar"
+                src="/assets/portrait-700.webp"
+                alt=""
+                width="40"
+                height="40"
+              />
+              <div>
+                <p className="composer__name">{site.name}</p>
+                <p className="composer__meta">Usually replies within a couple of hours</p>
+              </div>
+              <span className="composer__channel">{channel}</span>
             </div>
 
-            <div className="chat" aria-label="Message composer">
-              <div className="chat__head">
-                <span className="chat__avatar" aria-hidden="true">
-                  <span className="chat__mark">✳</span>
+            <div className="composer__body">
+              <p className="bubble">Hey, thanks for stopping by. What brings you here?</p>
+              <div className="composer__chips" role="group" aria-label="Reason for your message">
+                {topics.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="filter"
+                    aria-pressed={topic.id === item.id}
+                    onClick={() => chooseTopic(item)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              {message.trim() !== topic.text.trim() && (
+                <p className="bubble bubble--out">{message}</p>
+              )}
+            </div>
+
+            <div className="composer__input-row">
+              <label className="sr-only" htmlFor="chat-message">
+                Your message
+              </label>
+              <textarea
+                id="chat-message"
+                className="composer__input"
+                value={message}
+                rows={2}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder="Write your first line"
+              />
+              <a className="btn" href={whatsappHref || mailHref}>
+                {channel}
+                <span className="btn__arrow" aria-hidden="true">
+                  ↗
                 </span>
-                <div>
-                  <p className="chat__name">Adeoluwa Adeoye</p>
-                  <p className="chat__meta">Usually replies within a couple of hours</p>
-                </div>
-                <span className="chat__channel">{whatsappHref ? "WhatsApp" : "Email"}</span>
-              </div>
-
-              <div className="chat__body">
-                <p className="chat__bubble chat__bubble--in">
-                  Hey, thanks for stopping by. What brings you here?
-                </p>
-
-                <div className="chat__chips" role="group" aria-label="Reason for your message">
-                  {topics.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`chat__chip ${topic.id === item.id ? "is-active" : ""}`}
-                      onClick={() => chooseTopic(item)}
-                      aria-pressed={topic.id === item.id}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-
-                {message.trim() !== topic.text.trim() && (
-                  <p className="chat__bubble chat__bubble--out">{message}</p>
-                )}
-              </div>
-
-              <div className="chat__composer">
-                <label className="sr-only" htmlFor="chat-message">
-                  Your message
-                </label>
-                <textarea
-                  id="chat-message"
-                  className="chat__input"
-                  value={message}
-                  rows={2}
-                  onChange={(event) => setMessage(event.target.value)}
-                  placeholder="Write your first line"
-                />
-                <a className="chat__send" href={sendHref} data-cursor="Send">
-                  <span>{whatsappHref ? "WhatsApp" : "Email"}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <p className="chat__hint">
-                {whatsappHref
-                  ? "Opens WhatsApp with your message already written."
-                  : "Opens your mail app with your message already written."}
-              </p>
+              </a>
             </div>
-          </Reveal>
+            <p className="composer__hint">
+              {`Opens ${whatsappHref ? "WhatsApp" : "your mail app"} with your message already written.`}
+            </p>
+          </div>
+        </Reveal>
 
-          <aside className="contact-side">
-            <Reveal className="contact-col">
-              <p className="eyebrow">(Elsewhere)</p>
-              <div className="contact-links">
+        <aside>
+          <dl className="facts" style={{ marginTop: 0, gridTemplateColumns: "minmax(0, 1fr)" }}>
+            <div>
+              <dt>Availability</dt>
+              <dd>{site.availabilityNote}</dd>
+            </div>
+            <div>
+              <dt>Response</dt>
+              <dd>Usually within a couple of hours.</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>{`${site.location}, working with teams anywhere (WAT, UTC+1).`}</dd>
+            </div>
+            <div>
+              <dt>Elsewhere</dt>
+              <dd className="chips" style={{ marginTop: 6 }}>
                 {site.socials.map((social) => (
-                  <a key={social.label} href={social.href} target="_blank" rel="noreferrer">
-                    {`${social.label} `}
-                    <span aria-hidden="true">↗</span>
+                  <a
+                    key={social.label}
+                    className="chip"
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ textDecoration: "none" }}
+                  >
+                    {social.label}
                   </a>
                 ))}
-                <a href={`mailto:${site.email}`}>
-                  Email <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </Reveal>
-
-            <Reveal className="contact-col" delay={80}>
-              <p className="eyebrow">(Good to know)</p>
-              <dl className="contact-facts">
-                <div>
-                  <dt>Availability</dt>
-                  <dd>{site.availabilityNote}</dd>
-                </div>
-                <div>
-                  <dt>Response</dt>
-                  <dd>Usually within a couple of hours.</dd>
-                </div>
-                <div>
-                  <dt>Based in</dt>
-                  <dd>{`${site.location}, working with teams anywhere.`}</dd>
-                </div>
-              </dl>
-            </Reveal>
-
-            <Reveal className="contact-col contact-col--cta" delay={140}>
-              <p className="eyebrow">(Prefer a call?)</p>
-              <p className="contact-col__note">
-                Send a short note with what you&apos;re building and where you are in the process.
-                I&apos;ll reply with times.
-              </p>
-              <Magnetic>
-                <a className="btn btn--solid" href={`mailto:${site.email}`} data-cursor="Say hi">
-                  <SlideText mode="word">Start a conversation</SlideText>
-                  <span className="btn__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              </Magnetic>
-            </Reveal>
-          </aside>
-        </div>
+              </dd>
+            </div>
+          </dl>
+        </aside>
       </section>
 
-      <section className="faq section">
-        <div className="shell faq__layout">
-          <div className="faq__head">
-            <Reveal as="p" className="eyebrow">
-              (FAQ)
-            </Reveal>
-            <Reveal as="h2" className="faq__title" delay={60}>
-              Questions? <span className="serif">Answered.</span>
-            </Reveal>
-            <Reveal as="p" className="faq__note" delay={120}>
-              Four things people usually ask before we start.
-            </Reveal>
-          </div>
-
-          <div className="faq__list">
-            {faqs.map((item, i) => {
-              const open = openFaq === i;
-              return (
-                <Reveal key={item.q} delay={i * 60}>
-                  <div className={`faq__item ${open ? "is-open" : ""}`}>
-                    <button
-                      type="button"
-                      className="faq__trigger"
-                      aria-expanded={open}
-                      onClick={() => setOpenFaq(open ? -1 : i)}
-                    >
-                      <span className="faq__n">{`0${i + 1}`}</span>
-                      <span className="faq__q">{item.q}</span>
-                      <span className="faq__icon" aria-hidden="true" />
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {open && (
-                        <motion.div
-                          className="faq__answer"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                        >
-                          <p>{item.a}</p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </Reveal>
-              );
-            })}
+      <section className="section">
+        <div className="wrap">
+          <p className="kicker">FAQ</p>
+          <h2 className="h2">Questions people ask first</h2>
+          <div className="qa">
+            {faqs.map((item, i) => (
+              <details key={item.q} open={i === 0}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
-      </section>
-
-      <section className="contact-band">
-        <Marquee speed={30}>
-          <span>Make contact</span>
-          <span className="asterisk">✳</span>
-          <span className="serif">Make contact</span>
-          <span className="asterisk">✳</span>
-        </Marquee>
       </section>
     </>
   );

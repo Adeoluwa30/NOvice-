@@ -4,7 +4,7 @@ import { site } from "../site";
 /**
  * The motion placeholder: a thumbnail frame in which the AdE mark spins into
  * place and the name types itself out underneath, then the frame clears and
- * plays again, like a title card on loop. Pure CSS (see `.sig` in main.css),
+ * plays again, like a title card on loop. Pure CSS (see `.sig` in site.css),
  * and decorative, so it is hidden from assistive tech; the card it sits in
  * carries the real heading. Reduced motion gets the finished frame.
  */

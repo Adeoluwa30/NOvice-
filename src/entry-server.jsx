@@ -4,15 +4,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import App from "./App";
-import { ThemeProvider } from "./hooks/useTheme";
 import { preloadForPath } from "./pages/registry";
 
 const tree = (pathname) => (
-  <ThemeProvider>
-    <MemoryRouter initialEntries={[pathname]}>
-      <App />
-    </MemoryRouter>
-  </ThemeProvider>
+  <MemoryRouter initialEntries={[pathname]}>
+    <App />
+  </MemoryRouter>
 );
 
 export async function render(pathname) {

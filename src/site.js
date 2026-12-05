@@ -43,7 +43,7 @@ export const stats = [
   { value: "3+", label: "Years designing", note: "Since 2022" },
   { value: "10+", label: "Products & platforms", note: "Apps, sites, dashboards" },
   { value: "5", label: "Industries", note: "Food, fashion, law, cyber, services" },
-  { value: "800+", label: "Screens in one product", note: "SecureComply, under a month" },
+  { value: "1,570+", label: "Screens in one product", note: "SecureComply" },
 ];
 
 export const biography =

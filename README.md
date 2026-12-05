@@ -1,5 +1,12 @@
 # Adeoluwa Adeoye, Portfolio
 
+> **This branch is the white edition** (`claude/portfolio-audit-updates-jrgwri`): a second version of
+> the portfolio built from the 3 December Chef4Me case-study draft. White ground, Geist, quiet grey
+> plates, a sticky section index on case studies. It is a Vercel preview only; `main` (the dark
+> edition) stays live at adeoluwa.site until this branch is deliberately merged. Styles live in
+> `src/styles/site.css`; case-study structure in `src/data/story.js`.
+
+
 A custom, multi-page portfolio for **Adeoluwa Adeoye**, product & motion designer.
 Editorial layout, oversized condensed typography, scroll-driven motion, and three themes.
 The Projects page holds three tabs: UI/UX case studies, a scroll-driven wall of graphic

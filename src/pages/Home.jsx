@@ -1,167 +1,179 @@
 import { Link } from "react-router-dom";
-import Marquee from "../components/Marquee";
 import Reveal from "../components/Reveal";
-import ProjectIndex from "../components/ProjectIndex";
-import SlideText from "../components/SlideText";
-import CTA from "../components/CTA";
-import { projects } from "../data/projects";
-import { capabilities, credentia, experience, roles, site } from "../site";
+import Closing from "../components/Closing";
+import { WorkCard } from "../components/WorkCard";
+import { projectsIn } from "../data/projects";
+import { graphics } from "../data/graphics";
+import { capabilities, credentia, experience, site, stats } from "../site";
 import { homeSchema } from "../data/schema";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function Home() {
   usePageMeta(undefined, undefined, { schema: homeSchema() });
+  const studies = projectsIn("product");
 
   return (
     <>
-      <section className="hero">
-        <h1 className="sr-only">{`${site.name}, ${site.headline}`}</h1>
+      <section className="wrap hero">
+        <div>
+          <p className="hero__status">
+            <span className="dot" aria-hidden="true" />
+            {`${site.availability} · ${site.location}, working worldwide`}
+          </p>
+          <h1 className="h1 h1--xl">
+            I design digital products, and the motion that brings them to life.
+          </h1>
+          <p className="lede">
+            {`${site.name}, ${site.headline.toLowerCase()}. Three-plus years and more than ten products, from a legal case-management platform to a 1,570-screen compliance workspace.`}
+          </p>
+          <div className="btns">
+            <Link to="/work" className="btn">
+              See the work
+              <span className="btn__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </Link>
+            <Link to="/contact" className="btn btn--ghost">
+              Get in touch
+            </Link>
+          </div>
+        </div>
 
-        <div className="hero__stage">
-          <div className="hero__type">
-            {roles.map((role, i) => (
-              <div
-                key={role}
-                className={`hero__line ${i === 1 ? "hero__line--outline" : ""}`}
-              >
-                <Marquee speed={[46, 54, 40][i]} reverse={i === 1}>
-                  <span>{role}</span>
-                  <span className="asterisk">✳</span>
-                  <span>{role}</span>
-                  <span className="asterisk">✳</span>
-                </Marquee>
+        <figure className="hero__portrait">
+          <img
+            src="/assets/portrait-1100.webp"
+            srcSet="/assets/portrait-700.webp 700w, /assets/portrait-1100.webp 1100w, /assets/portrait-1400.webp 1400w"
+            sizes="(max-width: 860px) 280px, 360px"
+            width="1400"
+            height="1874"
+            alt="Portrait of Adeoluwa Adeoye, product designer in Lagos"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <figcaption>
+            <span>Lagos, NG</span>
+            <span>WAT · UTC+1</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <div className="wrap">
+        <div className="stats" aria-label="At a glance">
+          {stats.map((item) => (
+            <div className="stat" key={item.label}>
+              <b>{item.value}</b>
+              <span>{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section__head">
+            <div>
+              <p className="kicker">Selected work</p>
+              <h2 className="h2">Case studies</h2>
+            </div>
+            <Link to="/work" className="link">
+              All projects
+              <span className="link__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </Link>
+          </div>
+
+          <div className="cards">
+            {studies.map((project, i) => (
+              <WorkCard project={project} eager={i < 2} key={project.slug} />
+            ))}
+          </div>
+
+          <p className="muted" style={{ marginTop: 32 }}>
+            Also in Projects: <Link to="/work/graphics">{`${graphics.length} graphic design pieces`}</Link> and the <Link to="/work/motion">motion work</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="wrap">
+          <div className="section__head">
+            <div>
+              <p className="kicker">Services</p>
+              <h2 className="h2">What I do</h2>
+            </div>
+          </div>
+          <div className="grid-3">
+            {capabilities.map((item) => (
+              <Reveal className="card" key={item.title}>
+                <span className="card__n">{item.index}</span>
+                <h3>{item.title}</h3>
+                <p>{item.blurb}</p>
+                <ul className="card__tags">
+                  {item.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="wrap">
+          <div className="section__head">
+            <div>
+              <p className="kicker">Experience</p>
+              <h2 className="h2">Where I&apos;ve worked</h2>
+            </div>
+            <Link to="/about" className="link">
+              The full story
+              <span className="link__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </Link>
+          </div>
+          <div className="rows">
+            {experience.map((item) => (
+              <div className="row" key={`${item.company}-${item.period}`}>
+                <span className="row__period">{item.period}</span>
+                <span className="row__role">
+                  {item.role}
+                  <span className="row__company">{item.company}</span>
+                </span>
+                <span className="row__note">{item.note}</span>
               </div>
             ))}
           </div>
-
-          <figure className="hero__portrait">
-            <div className="hero__portrait-frame">
-              <img
-                src="/assets/portrait-1100.webp"
-                srcSet="/assets/portrait-700.webp 700w, /assets/portrait-1100.webp 1100w, /assets/portrait-1400.webp 1400w"
-                sizes="(max-width: 960px) 66vw, 374px"
-                width="1400"
-                height="1874"
-                alt="Portrait of Adeoluwa Adeoye, product designer in Lagos"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </div>
-          </figure>
         </div>
       </section>
 
-      <section className="work section" id="work">
-        <div className="shell">
-          <div className="section-head">
-            <p className="eyebrow">(01) Selected projects</p>
-            <Link to="/work" className="link-arrow" data-cursor="All projects">
-              <SlideText mode="word">All projects</SlideText>
-              <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-
-          <Reveal as="h2" className="work__title">
-            Designs uniquely <span className="serif">made</span>
-            <br />
-            for the brand.
-          </Reveal>
-
-          <ProjectIndex items={projects} />
-
-          <Reveal className="work__note" delay={120}>
-            <span>2022 to 2026</span>
-            <p>
-              Six case studies across food, fashion, law and compliance, each designed end to end,
-              from the first question to the shipped interface. The{" "}
-              <Link to="/work/graphics">graphic design</Link> and{" "}
-              <Link to="/work/motion">motion</Link> work sits beside them in Projects.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="capabilities section">
-        <div className="shell">
-          <div className="section-head">
-            <p className="eyebrow">(02) What I do</p>
-            <p className="section-head__note">Services</p>
-          </div>
-
-          <div className="capabilities__list">
-            {capabilities.map((item, i) => (
-              <Reveal key={item.title} delay={i * 70}>
-                <div className="cap-row" data-cursor="+">
-                  <span className="cap-row__index">{`(${item.index})`}</span>
-                  <h3 className="cap-row__title">{item.title}</h3>
-                  <p className="cap-row__blurb">{item.blurb}</p>
-                  <ul className="cap-row__tags">
-                    {item.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="experience-preview section">
-        <div className="shell">
-          <div className="section-head">
-            <p className="eyebrow">(03) Journey</p>
-            <Link to="/about" className="link-arrow" data-cursor="Story">
-              <SlideText mode="word">The full story</SlideText>
-              <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-
-          <div className="exp-list">
-            {experience.map((item, i) => (
-              <Reveal key={item.company} delay={i * 80}>
-                <div className="exp-row">
-                  <span className="exp-row__period">{item.period}</span>
-                  <span className="exp-row__role">{item.role}</span>
-                  <span className="exp-row__company">{item.company}</span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="credentia section" id="credentia">
-        <div className="shell">
-          <Reveal className="credentia__card">
-            <div className="credentia__top">
-              <p className="eyebrow">(04) Currently building</p>
-              <span className="credentia__status">
-                <span className="dot" /> Live
+      <section className="section section--tight" id="credentia">
+        <div className="wrap">
+          <Reveal className="feature">
+            <div className="feature__top">
+              <span>Currently building</span>
+              <span className="feature__live">
+                <span className="dot" aria-hidden="true" />
+                Live
               </span>
             </div>
-
-            <div className="credentia__lead">
-              <h2 className="credentia__title">{credentia.name}</h2>
-              <p className="credentia__role">{credentia.role}</p>
+            <div>
+              <h2 className="feature__title">{credentia.name}</h2>
+              <p className="feature__role">{credentia.role}</p>
             </div>
-
-            <div className="credentia__body">
-              <div className="credentia__copy">
-                <p className="credentia__blurb">{credentia.blurb}</p>
-                <a
-                  className="credentia__link"
-                  href={credentia.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-cursor="Visit"
-                >
-                  <SlideText mode="word">Visit credentia.site</SlideText>
-                  <span aria-hidden="true">↗</span>
+            <div className="feature__body">
+              <div>
+                <p className="feature__blurb">{credentia.blurb}</p>
+                <a className="btn" href={credentia.href} target="_blank" rel="noreferrer">
+                  Visit credentia.site
+                  <span className="btn__arrow" aria-hidden="true">
+                    ↗
+                  </span>
                 </a>
               </div>
-
-              <dl className="credentia__facts">
+              <dl className="feature__facts">
                 {credentia.facts.map((fact) => (
                   <div key={fact.label}>
                     <dt>{fact.label}</dt>
@@ -174,7 +186,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CTA />
+      <Closing />
     </>
   );
 }
