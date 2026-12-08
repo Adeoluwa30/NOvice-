@@ -23,7 +23,7 @@ export const DEFAULT_OG_IMAGE = {
 export const PORTRAIT_IMAGE = {
   url: `${SITE_ORIGIN}/assets/portrait-1400.webp`,
   width: 1400,
-  height: 1867,
+  height: 1874,
 };
 
 export const ogImageFor = (project) =>

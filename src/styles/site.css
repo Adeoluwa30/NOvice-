@@ -612,7 +612,7 @@ ul {
 ------------------------------------------------------------------ */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: clamp(32px, 6vw, 80px);
   align-items: center;
   padding-block: clamp(48px, 8vw, 96px) clamp(40px, 6vw, 72px);
@@ -643,7 +643,8 @@ ul {
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  /* The photo is cut out and already fades into white, so it needs no frame or mask. */
+  object-position: 50% 30%;
+  border-radius: 20px;
 }
 
 .hero__portrait figcaption {
@@ -661,7 +662,7 @@ ul {
 
   .hero__portrait {
     order: -1;
-    max-width: 280px;
+    max-width: 300px;
   }
 }
 
@@ -1652,7 +1653,7 @@ ul {
 ------------------------------------------------------------------ */
 .about-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: clamp(32px, 6vw, 80px);
   align-items: start;
 }
@@ -1692,7 +1693,7 @@ ul {
 
   .about-hero .hero__portrait {
     order: -1;
-    max-width: 280px;
+    max-width: 300px;
   }
 }
 
