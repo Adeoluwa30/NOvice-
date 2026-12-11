@@ -202,7 +202,7 @@ export const munchinBrand = {
 
 export const premierAlphaBrand = {
   theme: { bg: "#0D2B26", ink: "#F2F0EA", accent: "#3FA37A", paper: "#F2F0EA" },
-  hero: p("cover-green", 1920, 1080, "The Premier Alpha Associates mark and stacked lockup in pine on Alpha Green"),
+  hero: p("cover-pine", 1920, 1080, "The Premier Alpha Associates mark and name on pine"),
   statement: "A firm that looks established on day one, and quiet enough to let the work speak.",
   intro:
     "Premier Alpha Associates handles business support, accounting and tax for SMEs and enterprises. Their brief was three words: simple, modern, corporate. The answer is one letter that reads two ways, built on one angle, set in pine and green with the calm of a ledger.",
