@@ -1045,13 +1045,13 @@ const catalogue = [
     industry: "Food and snacks",
     role: "Brand identity, packaging, art direction",
     platform: "Packaging, print, merch, social",
-    scope: "Logo system, guidelines, packaging, print, merch, social",
+    scope: "Logo system, packaging, print, merch, social",
     tagline:
       "Brand identity for Munchin, a home-made chin chin business: a bitten-chin-chin mark, a butter and chocolate palette, hand-drawn dough and packaging that sells from across the room.",
     summary:
-      "Munchin turns a family chin chin recipe into a business. I built the whole brand: the bitten-circle mark and wordmarks, colour and type, hand-drawn dough illustrations, pouches and jar labels, print, merch, the launch feed and a 33-page guideline.",
+      "Munchin turns a family chin chin recipe into a business. I built the whole brand: the bitten-circle mark and wordmarks, colour and type, hand-drawn dough illustrations, pouches and jar labels, print, merch, and the launch feed.",
     challenge: "How do you make a home kitchen's snack look like a brand people remember after one bite?",
-    cover: "/assets/munchin/pouch-p5.webp",
+    cover: "/assets/munchin/cover.webp",
     thumb: "/assets/thumbs/munchin.webp",
     process: [],
     chapters: [],
@@ -1080,7 +1080,7 @@ const catalogue = [
     summary:
       "Premier Alpha Associates handles business support, accounting and tax for SMEs and enterprises. The brief was simple, modern, corporate. The mark flips the alpha forward so its open counter becomes the P of Premier, built on one 51-degree angle.",
     challenge: "How do you make a new firm look established on day one?",
-    cover: "/assets/paa/reception.webp",
+    cover: "/assets/paa/cover-green.webp",
     thumb: "/assets/thumbs/premier-alpha.webp",
     process: [],
     chapters: [],
