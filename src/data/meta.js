@@ -10,7 +10,7 @@ export const defaultMeta = {
     "Adeoluwa Adeoye is a product and motion designer in Lagos, Nigeria, designing digital products where clarity, motion and craft meet, for teams worldwide.",
 };
 
-// `work`, `graphics` and `motion` are the three tabs of the Projects page.
+// `work`, `graphics`, `motion` and `branding` are the four tabs of the Projects page.
 export const pageMeta = {
   work: {
     title: "UI/UX Design Projects",
@@ -26,6 +26,11 @@ export const pageMeta = {
     title: "Motion Design Projects",
     description:
       "Motion design case studies by Adeoluwa Adeoye: motion graphics, UI animation and brand motion, each told from the first storyboard to the final frame.",
+  },
+  branding: {
+    title: "Brand Identity Projects",
+    description:
+      "Brand identity case studies by Adeoluwa Adeoye: Munchin and Premier Alpha Associates. Logo systems, colour, type, packaging, print and brand motion.",
   },
   about: {
     title: "About",

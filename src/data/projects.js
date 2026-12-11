@@ -1,9 +1,10 @@
 import { chef4meUserStory } from "./story.js";
+import { munchinBrand, premierAlphaBrand } from "./brands.js";
 
 const img = (project, name) => `/assets/${project}/${name}.webp`;
 
 // Every case study belongs to a track, which decides the Projects tab it
-// appears under: "product" (the default) or "motion". Both use the same case
+// appears under: "product" (the default), "motion" or "brand". Both use the same case
 // study page, so a motion piece gets the brief, the process, the tools and the
 // thinking, not just a video.
 //
@@ -1024,6 +1025,67 @@ const catalogue = [
       },
     ],
     next: "credentia-launch",
+  },
+  // Brand identity studies. They render with BrandStudy (picture-led, little
+  // copy) from the `brand` field; the fields above it keep them working in
+  // cards, share previews and structured data like every other study.
+  {
+    slug: "munchin",
+    track: "brand",
+    headline: "Munchin: a chin chin brand with a bite",
+    index: "01",
+    title: "Munchin",
+    display: "Munchin",
+    displayAccent: "",
+    kind: "Brand identity",
+    tone: "ink",
+    discipline: "Brand Identity Design",
+    year: "2026",
+    client: "Munchin",
+    industry: "Food and snacks",
+    role: "Brand identity, packaging, art direction",
+    platform: "Packaging, print, merch, social",
+    scope: "Logo system, guidelines, packaging, print, merch, social",
+    tagline:
+      "Brand identity for Munchin, a home-made chin chin business: a bitten-chin-chin mark, a butter and chocolate palette, hand-drawn dough and packaging that sells from across the room.",
+    summary:
+      "Munchin turns a family chin chin recipe into a business. I built the whole brand: the bitten-circle mark and wordmarks, colour and type, hand-drawn dough illustrations, pouches and jar labels, print, merch, the launch feed and a 33-page guideline.",
+    challenge: "How do you make a home kitchen's snack look like a brand people remember after one bite?",
+    cover: "/assets/munchin/pouch-p5.webp",
+    thumb: "/assets/thumbs/munchin.webp",
+    process: [],
+    chapters: [],
+    brand: munchinBrand,
+    next: "premier-alpha",
+  },
+  {
+    slug: "premier-alpha",
+    track: "brand",
+    headline: "Premier Alpha Associates: flip the alpha, find the P",
+    index: "02",
+    title: "Premier Alpha Associates",
+    display: "Premier Alpha",
+    displayAccent: "",
+    kind: "Brand identity",
+    tone: "ink",
+    discipline: "Brand Identity Design",
+    year: "2026",
+    client: "Premier Alpha Associates",
+    industry: "Accounting and business support",
+    role: "Brand identity, motion, art direction",
+    platform: "Print, signage, digital",
+    scope: "Logo, motion, colour, type, pattern, stationery, signage, digital",
+    tagline:
+      "Identity for an accounting and business support firm: an alpha turned to face forward so its counter becomes a P, with motion, a pine and green palette and a full set of applications.",
+    summary:
+      "Premier Alpha Associates handles business support, accounting and tax for SMEs and enterprises. The brief was simple, modern, corporate. The mark flips the alpha forward so its open counter becomes the P of Premier, built on one 51-degree angle.",
+    challenge: "How do you make a new firm look established on day one?",
+    cover: "/assets/paa/reception.webp",
+    thumb: "/assets/thumbs/premier-alpha.webp",
+    process: [],
+    chapters: [],
+    brand: premierAlphaBrand,
+    next: "munchin",
   },
 ];
 

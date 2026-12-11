@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import Rich from "../components/Rich";
 import Closing from "../components/Closing";
+import BrandStudy from "../components/BrandStudy";
 import { Block, Phones } from "../components/Blocks";
 import { getNextProject, getProject, projectsIn } from "../data/projects";
 import { storyFor } from "../data/story";
@@ -60,7 +61,9 @@ export default function Project() {
     schema: project ? projectSchema(project, meta) : undefined,
   });
 
-  const story = project ? storyFor(project) : null;
+  // Brand identity studies use their own picture-led layout, not the story.
+  const isBrand = project?.track === "brand";
+  const story = project && !isBrand ? storyFor(project) : null;
   const ids = story ? story.sections.map((section) => section.id) : [];
   const active = useActiveSection(ids);
 
@@ -68,10 +71,25 @@ export default function Project() {
 
   const next = getNextProject(project.slug);
   const track = project.track || "product";
-  const backTo = track === "motion" ? "/work/motion" : "/work";
+  const backTo = { motion: "/work/motion", brand: "/work/branding" }[track] || "/work";
   const inTrack = projectsIn(track);
   const nextPosition = inTrack.findIndex((p) => p.slug === next.slug) + 1;
   const pad = (n) => String(n).padStart(2, "0");
+
+  if (isBrand) {
+    return (
+      <>
+        <BrandStudy
+          project={project}
+          next={next}
+          nextPosition={nextPosition}
+          total={inTrack.length}
+          backTo={backTo}
+        />
+        <Closing />
+      </>
+    );
+  }
 
   return (
     <article className={`case case--${project.slug}`}>

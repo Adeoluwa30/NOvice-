@@ -40,6 +40,7 @@ npm run preview  # preview the production build
 | `/work` | Projects, UI/UX tab: the six case studies |
 | `/work/graphics` | Projects, Graphics tab: 22 pieces in a diagonal stack with a campaign filter, plus the commissions brief |
 | `/work/motion` | Projects, Motion tab: motion case studies, plus an animated coming-soon card |
+| `/work/branding` | Projects, Branding tab: brand identity studies (Munchin, Premier Alpha Associates) |
 | `/work/chef4me-user` | Chef4me User, mobile app, 2025 |
 | `/work/chef4me-chef` | Chef4me Chef, chef web app, 2025 |
 | `/work/brandit` | Brandit, e-commerce, 2024 |
@@ -169,6 +170,23 @@ own domain, so YouTube or Vimeo embeds would be blocked unless that policy is wi
 While the Motion tab has a single card, a short note fills the second column
 (`src/pages/work/MotionWork.jsx`). The coming-soon card's animation is `SignatureMark`
 (`src/components/SignatureMark.jsx`, styles under `.sig` in `main.css`).
+
+### Adding a brand identity study
+
+Brand studies (`track: "brand"`) use their own picture-led layout,
+`src/components/BrandStudy.jsx`, instead of the story template: a hero, a one-line statement, a
+few facts, then numbered chapters that are almost all imagery.
+
+1. Export the artwork as WebP into `public/assets/<brand>/`. Anything wider than 1100px also
+   needs a `-1000.webp` variant for srcset. Add a 1600x1067 thumb and its `-900` variant to
+   `public/assets/thumbs/`.
+2. Describe the study in `src/data/brands.js` (the comment at the top lists the block types:
+   image, grid, palette, words, motion).
+3. Add an entry to `catalogue` in `src/data/projects.js` with `track: "brand"` and
+   `brand: <your export>`. Its card, share and structured-data fields work as for any study.
+
+The Premier Alpha logo animations are live SVG (`src/components/PaaMotion.jsx`), drawn from the
+mark's traced geometry, so they need no video file and run only while on screen.
 
 ### The SecureComply case study
 

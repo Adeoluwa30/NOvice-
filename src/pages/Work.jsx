@@ -8,7 +8,7 @@ import { projectsIn, upcomingIn } from "../data/projects";
 import { behanceGallery, graphicPractice, graphics } from "../data/graphics";
 import { WORK_TABS, workTabFor } from "../data/work";
 import { pageMeta } from "../data/meta";
-import { graphicsSchema, motionSchema, workSchema } from "../data/schema";
+import { brandSchema, graphicsSchema, motionSchema, workSchema } from "../data/schema";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 function ProductTab() {
@@ -151,6 +151,16 @@ function MotionTab() {
   );
 }
 
+function BrandTab() {
+  return (
+    <div className="cards">
+      {projectsIn("brand").map((project, i) => (
+        <WorkCard project={project} eager={i < 2} key={project.slug} />
+      ))}
+    </div>
+  );
+}
+
 const pad = (value) => String(value).padStart(2, "0");
 
 const tabs = {
@@ -177,6 +187,14 @@ const tabs = {
     title: "Motion design",
     lede: "Interfaces that explain themselves and brand moments that land in a few seconds, each told from the first storyboard to the final frame.",
     Content: MotionTab,
+  },
+  brand: {
+    meta: pageMeta.branding,
+    schema: () => brandSchema(pageMeta.branding),
+    count: pad(projectsIn("brand").length),
+    title: "Brand identity",
+    lede: "Identities built from one idea outward: the mark, colour and type, then every pack, card, sign and post the brand has to live on.",
+    Content: BrandTab,
   },
 };
 
