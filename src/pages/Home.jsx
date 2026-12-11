@@ -90,7 +90,7 @@ export default function Home() {
           </div>
 
           <p className="muted" style={{ marginTop: 32 }}>
-            Also in Projects: <Link to="/work/graphics">{`${graphics.length} graphic design pieces`}</Link> and the <Link to="/work/motion">motion work</Link>.
+            Also in Projects: <Link to="/work/graphics">{`${graphics.length} graphic design pieces`}</Link>, the <Link to="/work/motion">motion work</Link> and <Link to="/work/branding">brand identities</Link>.
           </p>
         </div>
       </section>

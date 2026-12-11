@@ -37,6 +37,7 @@ export default function App() {
           <Route path="/work" element={<PageView name="Work" />} />
           <Route path="/work/graphics" element={<PageView name="Work" />} />
           <Route path="/work/motion" element={<PageView name="Work" />} />
+          <Route path="/work/branding" element={<PageView name="Work" />} />
           <Route path="/work/:slug" element={<PageView name="Project" />} />
           {/* Graphics lives under Projects. Vercel answers the old URL with a
               permanent redirect; this covers the dev server and in-app links. */}

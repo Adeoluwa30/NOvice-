@@ -17,6 +17,7 @@ import {
 import {
   DEFAULT_OG_IMAGE,
   aboutSchema,
+  brandSchema,
   contactSchema,
   graphicsSchema,
   homeSchema,
@@ -46,6 +47,7 @@ const routes = [
     ["/work", pageMeta.work, "0.9", workSchema],
     ["/work/graphics", pageMeta.graphics, "0.8", graphicsSchema],
     ["/work/motion", pageMeta.motion, "0.7", motionSchema],
+    ["/work/branding", pageMeta.branding, "0.8", brandSchema],
     ["/about", pageMeta.about, "0.8", aboutSchema],
     ["/contact", pageMeta.contact, "0.7", contactSchema],
   ].map(([routePath, meta, priority, build]) => ({

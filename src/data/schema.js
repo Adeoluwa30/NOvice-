@@ -241,6 +241,21 @@ export function motionSchema(meta) {
   ]);
 }
 
+export function brandSchema(meta) {
+  const studies = projectsIn("brand");
+  return graph([
+    personNode(),
+    websiteNode(),
+    page("CollectionPage", "/work/branding", `Brand identity, ${site.name}`, meta.description),
+    ...(studies.length ? [itemList(studies.map(workNode))] : []),
+    breadcrumbs([
+      ["Home", "/"],
+      ["Projects", "/work"],
+      ["Branding", "/work/branding"],
+    ]),
+  ]);
+}
+
 export function aboutSchema(meta) {
   return graph([
     personNode(),
