@@ -26,7 +26,7 @@ const p = (name, w, h, alt) => pic("paa", name, w, h, alt);
 
 export const munchinBrand = {
   theme: { bg: "#7B2E08", ink: "#FDCA40", accent: "#1CBB00", paper: "#FBFAF8" },
-  hero: m("pouch-p5", 2200, 1913, "Four Munchin chin chin pouches in butter yellow and chocolate brown on black"),
+  hero: m("cover", 1920, 1080, "Munchin cover: the bitten chin chin mark, the wordmark and the line nourishing fullness on butter yellow sunburst rays"),
   statement:
     "A home kitchen's chin chin, given a face, a voice and a pack that sells it from across the room.",
   intro:
@@ -35,7 +35,7 @@ export const munchinBrand = {
     ["Client", "Munchin"],
     ["Year", "January 2026"],
     ["Role", "Brand identity, packaging, art direction"],
-    ["Deliverables", "Logo system, guidelines, packaging, print, merch, social"],
+    ["Deliverables", "Logo system, packaging, print, merch, social"],
   ],
   sections: [
     {
@@ -144,19 +144,10 @@ export const munchinBrand = {
     {
       id: "packaging",
       label: "Packaging",
-      title: "A pouch that sells from across the room.",
+      title: "A pouch and a jar that sell from across the room.",
       blocks: [
-        { type: "image", ...m("pouch-flats", 2400, 1297, "Flat pouch artwork, fronts and backs, in butter and chocolate"), frame: "plain" },
-        { type: "image", ...m("pouch-p2", 2200, 1643, "Munchin pouches, window and printed fronts and nutrition backs, on black"), frame: "plain" },
-        {
-          type: "grid",
-          cols: 2,
-          items: [
-            m("jar-wraps", 1400, 3106, "Wrap-around labels for the Munchin jars"),
-            m("pouch-mockups", 1600, 2490, "Pouch renders from every angle"),
-          ],
-          caption: "Jar wraps for the shelf, pouches for the bag.",
-        },
+        { type: "image", ...m("pouch-front-back", 2000, 1433, "The Munchin pouch, front and back flat artwork in butter and chocolate"), frame: "plain" },
+        { type: "image", ...m("jar-wrap", 1871, 678, "The Munchin jar wrap: nutrition panel, the stacked MUN CHIN badge and the story line"), frame: "plain", caption: "The jar wrap, laid flat." },
       ],
     },
     {
@@ -206,19 +197,12 @@ export const munchinBrand = {
         { type: "image", ...m("highlights", 2000, 309, "Instagram highlight covers: Start, Menu, Order, Reviews, Behind the crunch, FAQ"), frame: "plate" },
       ],
     },
-    {
-      id: "guidelines",
-      label: "Guidelines",
-      title: "Thirty-three pages so it stays Munchin.",
-      text: "The guideline covers the story, the logo system and its misuse, colour, type, iconography and the applications, so the family can keep the brand consistent without me in the room.",
-      blocks: [{ type: "image", ...m("guidelines", 2400, 1386, "Pages from the Munchin brand guideline"), frame: "plain" }],
-    },
   ],
 };
 
 export const premierAlphaBrand = {
   theme: { bg: "#0D2B26", ink: "#F2F0EA", accent: "#3FA37A", paper: "#F2F0EA" },
-  hero: p("reception", 1920, 1080, "Premier Alpha Associates in bronze letters on the reception wall"),
+  hero: p("cover-green", 1920, 1080, "The Premier Alpha Associates mark and stacked lockup in pine on Alpha Green"),
   statement: "A firm that looks established on day one, and quiet enough to let the work speak.",
   intro:
     "Premier Alpha Associates handles business support, accounting and tax for SMEs and enterprises. Their brief was three words: simple, modern, corporate. The answer is one letter that reads two ways, built on one angle, set in pine and green with the calm of a ledger.",
@@ -326,6 +310,7 @@ export const premierAlphaBrand = {
       label: "In use",
       title: "Established on day one.",
       blocks: [
+        { type: "image", ...p("reception", 1920, 1080, "Premier Alpha Associates in bronze letters on the reception wall"), frame: "plain" },
         { type: "image", ...p("stationery", 1920, 1080, "Business cards, lanyard ID and letterhead on a desk"), frame: "plain" },
         {
           type: "grid",
